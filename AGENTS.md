@@ -1,12 +1,12 @@
-# Nova agent guide
+# Astralis agent guide
 
-Nova is a private-server emulator for Stella Sora: the SDK service the client
+Astralis is a private-server emulator for Stella Sora: the SDK service the client
 logs into over HTTP, and the `agent-zone` game protocol it plays through, both
 written in Zig.
 
-It is a fork of [Astralis](https://git.xeondev.com/nyan/astralis) by nyan and is
-licensed under AGPL-3.0 (`LICENSE`). Keep the copyright and license notices
-intact, and credit the origin when the project is redistributed.
+It is based on the original [Astralis](https://git.xeondev.com/nyan/astralis) by
+nyan and is licensed under AGPL-3.0 (`LICENSE`). Keep the copyright and license
+notices intact, and credit the origin when the project is redistributed.
 
 This file is the standing context for automated sessions in this checkout.
 `CLAUDE.md` imports it.
@@ -289,7 +289,7 @@ Where this pays off here:
 1. Stop both servers. On Windows the executables stay locked, so a rebuild fails
    with `AccessDenied` while they run.
 2. `zig build -Doptimize=ReleaseSafe`.
-3. Start `zig-out/bin/nova-sdk-server` (20001) and `nova-game-server` (20002), or
+3. Start `zig-out/bin/astralis-sdk-server` (20001) and `astralis-game-server` (20002), or
    run `zig build serve-all`.
 4. Launch the patched client and play the feature. The client needs Asterism, a
    separate repository that redirects it to the local server.

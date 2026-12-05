@@ -173,7 +173,7 @@ pub fn build(b: *std.Build) void {
     );
 
     const game_server = b.addExecutable(.{
-        .name = "nova-game-server",
+        .name = "astralis-game-server",
         .root_module = b.createModule(
             .{
                 .root_source_file = b.path("servers/game/main.zig"),
@@ -209,7 +209,7 @@ pub fn build(b: *std.Build) void {
     //
 
     const sdk_server = b.addExecutable(.{
-        .name = "nova-sdk-server",
+        .name = "astralis-sdk-server",
         .root_module = b.createModule(
             .{
                 .root_source_file = b.path("servers/sdk/main.zig"),

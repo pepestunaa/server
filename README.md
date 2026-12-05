@@ -1,16 +1,16 @@
-# Nova
+# Astralis
 
 ![banner](docs/image.png)
 
-Server emulator for Stella Sora. Nova is not affiliated with the game's
+Server emulator for Stella Sora. Astralis is not affiliated with the game's
 publisher or developers.
 
-Nova is a fork of [Astralis](https://git.xeondev.com/nyan/astralis) by nyan.
-It is licensed under [GNU AGPL v3](LICENSE).
+Based on the original [Astralis](https://git.xeondev.com/nyan/astralis) by nyan.
+This project keeps its [GNU AGPL v3](LICENSE) license and notices.
 
 ## Compatibility
 
-Nova is currently tested with client `2.0.0.144`. It still uses game tables
+Astralis is currently tested with client `2.0.0.144`. It still uses game tables
 from `1.13.0.139` and `1.13.0.143`, so some newer characters, items, and shop
 products may be missing.
 
@@ -53,7 +53,7 @@ that handles the Steam payment callback.
 
 ### Prebuilt binaries
 
-Download the latest build from the [release page](https://github.com/pepestunaa/nova/releases),
+Download the latest build from the [release page](https://github.com/pepestunaa/server/releases),
 extract it, and run both server executables.
 
 ### Automatic setup
@@ -61,16 +61,16 @@ extract it, and run both server executables.
 Windows PowerShell:
 
 ```powershell
-irm https://github.com/pepestunaa/nova/raw/branch/main/scripts/install.ps1 | iex
+irm https://github.com/pepestunaa/server/raw/branch/main/scripts/install.ps1 | iex
 ```
 
 Linux:
 
 ```sh
-curl -fsSL https://github.com/pepestunaa/nova/raw/branch/main/scripts/install.sh | sh
+curl -fsSL https://github.com/pepestunaa/server/raw/branch/main/scripts/install.sh | sh
 ```
 
-After installation, start Nova with `scripts/start.cmd` on Windows or
+After installation, start Astralis with `scripts/start.cmd` on Windows or
 `scripts/start.sh` on Linux. Use the matching `update` script to update it.
 
 ### Manual setup
@@ -78,8 +78,8 @@ After installation, start Nova with `scripts/start.cmd` on Windows or
 Requirements: Git and Zig `0.16.0`.
 
 ```sh
-git clone --depth=1 https://github.com/pepestunaa/nova.git
-cd nova
+git clone --depth=1 https://github.com/pepestunaa/server.git
+cd astralis
 zig build -Doptimize=ReleaseSafe serve-all
 ```
 
@@ -101,8 +101,8 @@ See the [technical documentation](docs/README.md) for contributor information.
 
 ## Support
 
-Report bugs in the [issue tracker](https://github.com/pepestunaa/nova/issues).
-Include reproduction steps, expected and actual behavior, logs, and the Nova
+Report bugs in the [issue tracker](https://github.com/pepestunaa/server/issues).
+Include reproduction steps, expected and actual behavior, logs, and the Astralis
 and Asterism versions you are using.
 
 You can also ask for help in the [Reversed Rooms Discord server](https://discord.xeondev.com/).
