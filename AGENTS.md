@@ -11,6 +11,23 @@ notices intact, and credit the origin when the project is redistributed.
 This file is the standing context for automated sessions in this checkout.
 `CLAUDE.md` imports it.
 
+## Learning by doing
+
+In every learning session, coach the user in plain Indonesian. Explain a
+concept when it helps with the step at hand, using the user's code as the
+example.
+
+1. Start with one small change in Astralis and describe the result the user
+   should see. Point to the exact file and function and give a short example.
+2. Let the user write and try the code. Only edit the exercise code yourself
+   if the user asks you to.
+3. Review their attempt. Explain what worked and why, then guide them through
+   any correction. Give a test command or an in-game action and compare the
+   actual result with the expected one.
+4. Keep learning notes in a separate Markdown file under `docs/` for each
+   session. Record only what the user practiced and verified in that session.
+   Preserve notes from other sessions.
+
 ## Definition of done
 
 - `zig build -Doptimize=ReleaseSafe` succeeds.
