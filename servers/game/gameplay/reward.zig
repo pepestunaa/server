@@ -301,6 +301,23 @@ pub fn grant_bonus_characters(
 
         mutation.recordNewCharacter(id);
     }
+
+    for (tables.handbook.list) |skin| {
+        if (skin.type != tables.handbook.skin_type or skin.condition != 61)
+            continue;
+
+        if (mutation.read().characters.get(skin.character_id) == null)
+            continue;
+
+        if (mutation.read().hasHandbook(skin.id))
+            continue;
+
+        const player = mutation.modify(.{});
+
+        if (try player.unlockHandbook(allocator, skin.id)) {
+            mutation.recordHandbookType(tables.handbook.skin_type);
+        }
+    }
 }
 
 fn unlockDisc(player: *Player, allocator: Allocator, id: u32, now: i64) Error!bool {
