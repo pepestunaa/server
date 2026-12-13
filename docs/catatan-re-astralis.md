@@ -188,3 +188,133 @@ Di [entri itu](../generated/net_msg_id.zig#L2178-L2179), `message_name` tertulis
 `"DiscPromoteAutoResp"`. Itulah nama yang dicari di `protocol.zig`.
 `DiscPromoteAutoResp` adalah `struct` (bentuk data balasan); fungsi yang
 dipanggil server untuk mengirim balasan itu bernama `scope.respond`.
+
+## 03 · Dari mana data Karin berasal?
+
+**13 Desember 2026 · Client `2.0.0.154`**
+
+Pertanyaan awalnya: kalau Karin sudah ada di `Character.zon`, kenapa dia
+belum muncul di akun saya? Untuk menjawabnya, kita mengikuti satu ID, `157`,
+dari tabel sampai ke data pemain.
+
+| Tempat | Yang ditemukan |
+| --- | --- |
+| [Character.zon](../assets/tables/Character.zon#L2887-L2895) | Karakter `157` memakai kunci nama `Character.157.1`. Skin bawaannya `15701`. |
+| [lang/Character.zon](../assets/tables/lang/Character.zon#L39) | Kunci nama itu diterjemahkan menjadi **Karin**. |
+| [Save pemain](../servers/game/store/player/Save.zig#L450-L457) | Server menyimpan ID dan progres setiap karakter yang dimiliki di `store/player/<uid>.bin`. |
+
+**Apakah perlu RE lagi untuk membaca tabelnya?** Pada versi ini kita bisa
+memakai pembaca arsip yang sudah ada. Alat lokal mengambil `bin/Character.bytes`
+dari `Persistent_Store/Tables/data.arcx`, membaca baris Protobuf, lalu memetakan
+nomor kolom ke nama field ZON. Saat dibandingkan, semua **46 baris** cocok.
+`zig build generate-assets` memakai tabel ZON yang sudah tersedia sebagai input.
+
+Dari 46 baris itu, 43 punya `visible = true` dan `available = true`. Tiga
+sisanya (`997`–`999`) adalah Spellbound Golem dan kedua tangannya. Jumlah
+baris tabel, jumlah karakter yang bisa dimainkan, dan jumlah karakter yang
+dimiliki satu akun menjawab tiga pertanyaan berbeda.
+
+## 04 · Kenapa menambahkan Karin ke daftar starter tidak mengubah akun lama?
+
+Percobaan pertama: tambahkan `@intFromEnum(tables.character.Id.Karin)` ke
+[`starter_characters`](../servers/game/gameplay/registration.zig#L123-L127),
+lalu build dan login ulang. Kodenya bisa dikompilasi, tetapi Karin tetap
+belum muncul. Kedua akun uji sudah terdaftar sejak Oktober.
+
+Saat [registrasi](../servers/game/gameplay/registration.zig#L21-L61),
+`register()` menolak pemain yang sudah terdaftar sebelum membaca daftar
+starter. Saat login ulang, server [membuka save berdasarkan UID](../servers/game/store/player/Save.zig#L1005-L1017)
+dan [menandai pemain sudah terdaftar](../servers/game/store/player/Save.zig#L1112-L1115).
+Build baru tidak menjalankan registrasi ulang.
+
+**Di mana `if` untuk UID tertentu diletakkan?** Kita sempat menaruhnya di
+dalam array starter. Array itu ditentukan saat kompilasi (*compile time*),
+sedangkan `player` baru tersedia saat server menangani permintaan (*runtime*).
+Untuk akun lama, kita memakai [`player_data_req`](../servers/game/messaging/player_data.zig#L13-L35)
+setelah pemeriksaan registrasi dan sebelum `response.send(scope)`.
+
+Dalam latihan ini, hanya **UID 2** yang menerima bonus. Daftar starter umum
+tetap Iris, Noya, dan Amber. Fungsi [`grant_bonus_characters`](../servers/game/gameplay/reward.zig#L275-L303)
+memeriksa Kaede, Karin, Wraith, dan Eleanor satu per satu:
+
+```zig
+if (mutation.read().characters.get(id) != null)
+    continue;
+```
+
+`!= null` berarti karakter sudah ada. `continue` melewati sisa pekerjaan
+untuk karakter itu, lalu memeriksa ID berikutnya. Kaede yang sudah level 90
+tetap memakai progresnya. Untuk karakter yang belum ada, server mencatat
+perolehan, membuka skin bawaan, lalu menandai karakter baru.
+
+**Hasilnya:** koleksi UID 2 naik dari 26 ke 29 karakter. Dari empat nama
+di daftar bonus, hanya Karin, Wraith, dan Eleanor yang belum dimiliki.
+Itu sebabnya selisihnya tiga, bukan empat.
+
+**Kalau `continue` dihapus, apa karakternya jadi dobel?**
+[`unlockCharacter()`](../servers/game/gameplay/reward.zig#L259-L273) juga
+mengecek kepemilikan. Tanpa pengecekan awal, pemanggil tetap menandai data
+berubah dan memanggil `recordNewCharacter()` untuk karakter lama setiap kali
+data pemain diminta. Itulah pekerjaan berulang yang kita hindari.
+
+## 05 · Membuka skin tambahan untuk karakter yang dimiliki
+
+**Kenapa ada dua ID untuk satu skin?** Pada [contoh Karin](../assets/tables/Handbook.zon#L1234-L1241),
+`15703` adalah ID skin yang dipakai ketika memilih kostum. `415703` adalah
+ID entri Gallery yang diberikan ke [`unlockHandbook()`](../servers/game/store/Player.zig#L228-L237)
+untuk mencatat kepemilikan. Membuka skin tidak otomatis memakaikannya.
+
+| `cond` di Handbook tipe 1 | Contoh Karin | Perlakuan di latihan |
+| --- | --- | --- |
+| `10` | `15701` | Skin bawaan, terbuka bersama karakter. |
+| `13` | `15702` | [Pemasangan](../servers/game/gameplay/character_progression.zig#L323-L346) tetap memerlukan advancement 3. |
+| `61` | `15703`, `15704` | Skin tambahan yang menjadi target bonus. |
+
+**Apa cukup menghapus filter `ids`?** Awalnya filter itu membatasi skin
+ke empat karakter bonus. Saat hanya memeriksa `type`, semua entri skin
+lolos, termasuk milik karakter yang belum diperoleh. Kita menggantinya
+dengan [tiga pemeriksaan](../servers/game/gameplay/reward.zig#L305-L320):
+
+1. Ambil hanya skin tipe 1 dengan `condition == 61`.
+2. Jika `characters.get(skin.character_id) == null`, lewati skin itu karena
+   pemain belum punya karakternya.
+3. Jika `hasHandbook(skin.id)` mengembalikan `true`, lewati entri yang sudah terbuka.
+
+Di sini `== null` punya arti kebalikan dari `!= null` pada langkah 04.
+Loop skin berjalan **setelah** loop karakter selesai. Dengan begitu, skin
+untuk karakter lama dan karakter yang baru diberikan sama-sama diperiksa.
+Kedua loop mengikuti [pola mutasi](mutations.md#the-basic-api): periksa
+dulu dengan `mutation.read()`, lalu panggil `mutation.modify()` hanya
+saat ada perubahan. `recordHandbookType()` memberi tahu server kategori
+Gallery mana yang perlu diperbarui.
+
+### Hasil pemeriksaan save UID 2
+
+| Yang dihitung | Sebelum bonus skin | Sesudah bonus skin |
+| --- | ---: | ---: |
+| Karakter yang dimiliki | 29 | 29 |
+| Skin tambahan yang tersedia untuk koleksi itu | 55 | 55 |
+| Skin tambahan yang sudah terbuka | 13 | 55 |
+| Entri skin terbuka untuk karakter yang belum dimiliki | 0 | 0 |
+
+Selisihnya **42 skin tambahan**. Kedua entri Karin, `415703` dan `415704`,
+tercatat di save terakhir. Angka 55 berlaku untuk koleksi akun uji saat itu.
+Di seluruh tabel, 43 karakter yang bisa dimainkan punya 83 skin tambahan.
+
+### Cara memeriksa hasil
+
+Dari folder utama Astralis, gunakan pemeriksaan cepat saat mengedit, lalu
+jalankan tes dan build setelah perubahan selesai:
+
+```powershell
+zig ast-check servers/game/gameplay/reward.zig
+zig build test
+zig build -Doptimize=ReleaseSafe
+```
+
+`zig ast-check` bisa menemukan kesalahan sintaks saat menulis `if`, tetapi
+filter yang terlalu luas tetap bisa lolos. Untuk menguji hasilnya di game,
+pilih skin `15703` untuk Karin, lalu login ulang. Periksa apakah kostum itu
+tetap terpasang, jumlah entri tidak bertambah lagi, dan akun lain tidak
+menerima bonus UID 2. Angka pada tabel di atas berasal dari pemeriksaan
+save, bukan dari uji pemasangan kostum.
