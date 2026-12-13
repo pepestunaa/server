@@ -175,12 +175,11 @@ Options that exist for client compatibility work:
 
 ## Client compatibility
 
-- The bundled tables match client `1.13.0.139`. The client used for testing is
-  `1.13.0.143`, which is newer, so some requests and table rows have no server
-  data behind them.
-- Recruitment banner ids of the forms `1xxxx` and `11xxx` share pity storage 1,
-  and `2xxxx` and `21xxx` share storage 3. That is what makes the fallback
-  banner safe: it serves the same pools the real banner would.
+- Recruitment and the associated character and Disc progression target
+  `2.0.0.154`. Other tables and the protocol can be older than the client.
+- Character banners `1xxxx` share pity storage 1, and Disc banners `2xxxx`
+  share storage 3. Unknown banners in those families use shared pools without
+  a featured five-star card. Banner `1001` needs its own row and storage 6.
 - `Get skinData fail` and `ScoreBossControl Id = 13` come from the client's own
   tables, not from the server. They were proven to be client-side: the server
   sent no gallery data at all and the error count did not change.

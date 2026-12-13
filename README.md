@@ -10,9 +10,10 @@ This project keeps its [GNU AGPL v3](LICENSE) license and notices.
 
 ## Compatibility
 
-Astralis is currently tested with client `2.0.0.144`. It still uses game tables
-from `1.13.0.139` and `1.13.0.143`, so some newer characters, items, and shop
-products may be missing.
+Recruitment uses the `2.0.0.154` client tables for all 78 banners, including
+Kaede, Leafia, and their featured Discs. Kaede and Labor of Love were tested
+in the Steam client, including duplicate conversion, upgrades and a fresh
+login. Other systems still use a mix of earlier client tables.
 
 You also need [Asterism](https://git.xeondev.com/nyan/asterism) to redirect the
 client to the local server.
@@ -21,7 +22,9 @@ client to the local server.
 
 The main supported systems are:
 
-- Recruitment, including newbie banners, pity, rewards, and collection progress
+- Recruitment, including beginner banners, rewards, and collection progress.
+  Normal pulls always award a five-star card and use the featured pool when
+  available.
 - Character levels, advancement, skills, talents, and potentials
 - Disc strengthening, promotion, and limit breaks
 - Ascension runs, combat rooms, events, shops, records, and rewards
@@ -45,9 +48,11 @@ that handles the Steam payment callback.
 - Daily missions use 10 fixed entries and 2 rotating entries. The official
   rotation formula is unknown.
 - Missions for unsupported systems will not progress.
+- Affinity tasks are listed, but their progress is not tracked.
+- Use individual upgrades and tier-ups for Trekkers and Discs. Quick Tier-Up
+  can display level 0 until you log in again.
 - Character emblems are not implemented.
-- The remaining `2.0.0.144` character, item, and shop tables still need to be
-  extracted.
+- Some `2.0.0.154` shop packages and events are missing.
 
 ## Installation
 
