@@ -20,6 +20,13 @@ pub fn player_data_req(scope: *Scope) !void {
         return;
     }
 
+    if (scope.player.uid == 2) {
+        try gameplay.reward.grant_bonus_characters(
+            scope.mutation(),
+            scope.gpa,
+            scope.now,
+        );
+    }
     try gameplay.missions.login(scope.mutation(), scope.gpa, scope.now);
     _ = gameplay.energy.refresh(scope.mutation(), scope.now);
     _ = try gameplay.handbook.ensureDefaultSkins(scope.mutation(), scope.gpa);

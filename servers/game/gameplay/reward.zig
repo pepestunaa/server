@@ -272,6 +272,37 @@ fn unlockCharacter(player: *Player, allocator: Allocator, id: u32, now: i64) Err
     return handbook_changed;
 }
 
+pub fn grant_bonus_characters(
+    mutation: *Mutation,
+    allocator: Allocator,
+    now: i64,
+) Error!void {
+    const ids = [_]u32{
+        @intFromEnum(tables.character.Id.Kaede),
+        @intFromEnum(tables.character.Id.Karin),
+        @intFromEnum(tables.character.Id.Wraith),
+        @intFromEnum(tables.character.Id.Eleanor),
+    };
+
+    for (ids) |id| {
+        if (mutation.read().characters.get(id) != null)
+            continue;
+
+        const player = mutation.modify(.{
+            .characters = true,
+            .acquisitions = true,
+        });
+
+        const entry = try getOrCreatePlayerAcquisition(player, allocator, id);
+        entry.count = @max(entry.count, 1);
+        if (try unlockCharacter(player, allocator, id, now)) {
+            mutation.recordHandbookType(tables.handbook.skin_type);
+        }
+
+        mutation.recordNewCharacter(id);
+    }
+}
+
 fn unlockDisc(player: *Player, allocator: Allocator, id: u32, now: i64) Error!bool {
     for (player.discs.slice()) |disc| if (disc.id == id)
         return false;
