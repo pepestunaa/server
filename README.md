@@ -27,6 +27,7 @@ The main supported systems are:
   available.
 - Character levels, advancement, skills, talents, and potentials
 - Disc strengthening, promotion, and limit breaks
+- Quick Tier-Up for Trekkers and Discs
 - Ascension runs, combat rooms, events, shops, records, and rewards
 - Daily and weekly missions, activity rewards, achievements, and progression
 - Monolith Research and supported Research Project rewards
@@ -49,8 +50,6 @@ that handles the Steam payment callback.
   rotation formula is unknown.
 - Missions for unsupported systems will not progress.
 - Affinity tasks are listed, but their progress is not tracked.
-- Use individual upgrades and tier-ups for Trekkers and Discs. Quick Tier-Up
-  can display level 0 until you log in again.
 - Character emblems are not implemented.
 - Some `2.0.0.154` shop packages and events are missing.
 

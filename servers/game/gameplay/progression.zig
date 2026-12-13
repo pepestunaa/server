@@ -147,3 +147,116 @@ test "card acquisition carries all derived progression through finalization" {
     );
     try testing.expectEqual(@as(?usize, null), handbook_types.next());
 }
+
+test "Quick Tier-Up charges Kaede's preview once and unlocks the advancement skin" {
+    const testing = std.testing;
+    const Player = @import("../store/Player.zig");
+    const characters = @import("character_progression.zig");
+    const tables = @import("../tables.zig");
+    const allocator = testing.allocator;
+
+    var player = Player.init(1);
+    defer player.deinit(allocator);
+    try missions.initialize(&player, allocator, 100);
+    try player.characters.append(121, .{ .bits = .{ .level = @enumFromInt(10), .advance = @enumFromInt(1) } });
+
+    // The 2.0.0.154 preview for tiers 2–8 includes seven separate EXP fills.
+    const items = [_]characters.ItemAmount{
+        .{ .id = 30004, .quantity = 163 },
+        .{ .id = 30003, .quantity = 5 },
+        .{ .id = 30002, .quantity = 3 },
+        .{ .id = 30001, .quantity = 10 },
+    };
+    for (items) |item| try player.addItem(allocator, item.id, item.quantity);
+    try player.addItem(allocator, 20071, 80);
+    try player.addItem(allocator, 20072, 315);
+    try player.addItem(allocator, 20073, 99);
+    try player.addResource(allocator, 1, 2_749_923);
+
+    var mutation: Mutation = .init(&player);
+    var receipt: characters.Receipt = .{};
+    player.basic.level = @enumFromInt(25);
+    try testing.expectError(error.PlayerLevelNotMet, characters.advanceAuto(&mutation, allocator, 121, &items, &receipt));
+    player.basic.level = .max;
+    try testing.expectError(error.InsufficientResources, characters.advanceAuto(&mutation, allocator, 121, &items, &receipt));
+    try testing.expect(!mutation.isDirty());
+    try testing.expectEqual(10, player.characters.get(121).?.level());
+    try testing.expectEqual(2_749_923, player.resourceQuantity(1));
+    const skin = tables.handbook.advanceSkin(121).?.id;
+    try testing.expect(!player.hasHandbook(skin));
+
+    try player.addItem(allocator, 20073, 1);
+    try characters.advanceAuto(&mutation, allocator, 121, &items, &receipt);
+    const character = player.characters.get(121).?;
+    try testing.expectEqual(80, character.level());
+    try testing.expectEqual(8, character.advance());
+    try testing.expectEqual(0, character.exp());
+    try testing.expectEqual(0, player.items.len);
+    try testing.expectEqual(0, player.resourceQuantity(1));
+    try testing.expectEqual(-2_749_923, receipt.progression.gold);
+    try testing.expectEqual(7, receipt.progression.item_count);
+    try testing.expect(receipt.unlocked_advance_skin and player.hasHandbook(skin));
+    try testing.expect(mutation.invalidates(.characters));
+    var changes: Changes = .{};
+    try finalize(&mutation, allocator, 100, &changes);
+    var handbook = mutation.handbookTypeIterator();
+    try testing.expectEqual(@as(?usize, tables.handbook.skin_type), handbook.next());
+    try testing.expectEqual(@as(?usize, null), handbook.next());
+    try testing.expectEqual(1, changes.missions.len);
+    try testing.expectEqual(1007, changes.missions.entries[0].id);
+}
+
+test "Disc Quick Tier-Up validates the whole request including saved EXP and gold" {
+    const testing = std.testing;
+    const Player = @import("../store/Player.zig");
+    const discs = @import("disc_progression.zig");
+    const allocator = testing.allocator;
+
+    var player = Player.init(1);
+    defer player.deinit(allocator);
+    player.basic.level = .max;
+    try missions.initialize(&player, allocator, 100);
+    try player.discs.append(allocator, .{
+        .id = 214070,
+        .level = @enumFromInt(15),
+        .exp = @enumFromInt(60),
+        .phase = @enumFromInt(1),
+        .star = @enumFromInt(1),
+    });
+    const items = [_]discs.ItemAmount{
+        .{ .id = 50004, .quantity = 143 },
+        .{ .id = 50003, .quantity = 3 },
+        .{ .id = 50001, .quantity = 14 },
+        .{ .id = 50002, .quantity = 3 },
+    };
+    for (items) |item| try player.addItem(allocator, item.id, item.quantity);
+    try player.addItem(allocator, 21091, 105);
+    try player.addItem(allocator, 21092, 418);
+    try player.addItem(allocator, 21093, 132);
+    try player.addResource(allocator, 1, 3_766_634);
+
+    var mutation: Mutation = .init(&player);
+    var receipt: discs.Receipt = .{};
+    try testing.expectError(error.InvalidItems, discs.promoteAuto(&mutation, 214070, items[0..2], &receipt));
+    try testing.expectError(error.InsufficientResources, discs.promoteAuto(&mutation, 214070, &items, &receipt));
+    try testing.expect(!mutation.isDirty());
+    try testing.expectEqual(60, @intFromEnum(player.discs.slice()[0].exp));
+    try testing.expectEqual(143, player.itemQuantity(50004));
+
+    try player.addResource(allocator, 1, 1);
+    try discs.promoteAuto(&mutation, 214070, &items, &receipt);
+    const disc = player.discs.slice()[0];
+    try testing.expectEqual(80, @intFromEnum(disc.level));
+    try testing.expectEqual(8, @intFromEnum(disc.phase));
+    try testing.expectEqual(0, @intFromEnum(disc.exp));
+    try testing.expectEqual(1, @intFromEnum(disc.star));
+    try testing.expectEqual(0, player.items.len);
+    try testing.expectEqual(0, player.resourceQuantity(1));
+    try testing.expectEqual(-3_766_635, receipt.gold);
+    try testing.expectEqual(7, receipt.item_count);
+    try testing.expect(mutation.invalidates(.discs));
+    var changes: Changes = .{};
+    try finalize(&mutation, allocator, 100, &changes);
+    try testing.expectEqual(1, changes.missions.len);
+    try testing.expectEqual(1006, changes.missions.entries[0].id);
+}

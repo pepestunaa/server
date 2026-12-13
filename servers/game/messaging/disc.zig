@@ -9,31 +9,16 @@ const Scope = @import("../Scope.zig");
 
 pub fn disc_strengthen_req(scope: *Scope) !void {
     const request = try scope.source.read(proto.pb.DiscStrengthenReq);
-    var items: [progression.max_item_changes]progression.ItemAmount = undefined;
-    var item_count: usize = 0;
+    var items: progression.ItemList = .{};
     var requested_items = request.Items;
     while (try requested_items.next()) |item| {
-        if (item.Tid == 0 or item.Qty == 0)
-            return scope.reject(.invalid_req);
         const quantity = std.math.cast(i32, item.Qty) orelse
             return scope.reject(.invalid_req);
-
-        for (items[0..item_count]) |*existing| {
-            if (existing.id != item.Tid)
-                continue;
-            existing.quantity = std.math.add(i32, existing.quantity, quantity) catch
-                return scope.reject(.invalid_req);
-            break;
-        } else {
-            if (item_count == items.len)
-                return scope.reject(.invalid_req);
-            items[item_count] = .{ .id = item.Tid, .quantity = quantity };
-            item_count += 1;
-        }
+        items.add(item.Tid, quantity) catch return scope.reject(.invalid_req);
     }
 
     var receipt: progression.Receipt = .{};
-    progression.strengthen(scope.mutation(), request.Id, items[0..item_count], &receipt) catch |err| switch (err) {
+    progression.strengthen(scope.mutation(), request.Id, items.slice(), &receipt) catch |err| switch (err) {
         error.LevelCapReached => return scope.reject(.disc_strengthen_max),
         error.InsufficientResources => return scope.reject(.cond_check),
         error.InvalidDisc => return scope.reject(.disc_no_data),
@@ -53,13 +38,8 @@ pub fn disc_strengthen_req(scope: *Scope) !void {
 pub fn disc_promote_req(scope: *Scope) !void {
     const request = try scope.source.read(proto.pb.DiscPromoteReq);
     var receipt: progression.Receipt = .{};
-    progression.promote(scope.mutation(), request.Id, &receipt) catch |err| switch (err) {
-        error.LevelNotReached => return scope.reject(.disc_level_not_reached),
-        error.MaximumPhaseReached => return scope.reject(.disc_phase_max),
-        error.PlayerLevelNotMet, error.InsufficientResources => return scope.reject(.cond_check),
-        error.InvalidDisc => return scope.reject(.disc_no_data),
-        else => |other| return other,
-    };
+    progression.promote(scope.mutation(), request.Id, &receipt) catch |err|
+        return rejectPromote(scope, err);
 
     const disc = discById(scope.player, request.Id) orelse unreachable;
     var change: change_info.Progression = .{};
@@ -67,6 +47,38 @@ pub fn disc_promote_req(scope: *Scope) !void {
         .Phase = @intFromEnum(disc.phase),
         .Change = try change.build(&receipt, scope.arena),
     });
+}
+
+pub fn disc_promote_auto_req(scope: *Scope) !void {
+    const request = try scope.source.read(proto.pb.DiscPromoteAutoReq);
+    var items: progression.ItemList = .{};
+    var requested_items = request.Items;
+    while (try requested_items.next()) |item|
+        items.add(item.Tid, item.Qty) catch return scope.reject(.invalid_req);
+
+    var receipt: progression.Receipt = .{};
+    progression.promoteAuto(scope.mutation(), request.DiscId, items.slice(), &receipt) catch |err|
+        return rejectPromote(scope, err);
+
+    const disc = discById(scope.player, request.DiscId) orelse unreachable;
+    var change: change_info.Progression = .{};
+    try scope.respond(proto.pb.DiscPromoteAutoResp{
+        .Phase = @intFromEnum(disc.phase),
+        .Level = @intFromEnum(disc.level),
+        .Exp = @intFromEnum(disc.exp),
+        .Change = try change.build(&receipt, scope.arena),
+    });
+}
+
+fn rejectPromote(scope: *Scope, err: progression.Error) !void {
+    return switch (err) {
+        error.LevelNotReached => scope.reject(.disc_level_not_reached),
+        error.MaximumPhaseReached => scope.reject(.disc_phase_max),
+        error.PlayerLevelNotMet, error.InsufficientResources => scope.reject(.cond_check),
+        error.InvalidDisc => scope.reject(.disc_no_data),
+        error.InvalidItems => scope.reject(.invalid_req),
+        else => err,
+    };
 }
 
 pub fn disc_limit_break_req(scope: *Scope) !void {

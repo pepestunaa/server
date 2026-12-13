@@ -8,8 +8,6 @@ const tables = @import("../tables.zig");
 
 //
 
-pub const max_item_changes = progression.max_item_changes;
-
 pub const Error = error{
     InvalidDisc,
     InvalidItems,
@@ -22,6 +20,7 @@ pub const Error = error{
 };
 
 pub const ItemAmount = progression.ItemAmount;
+pub const ItemList = progression.ItemList;
 pub const Receipt = progression.Receipt;
 
 pub fn strengthen(
@@ -31,7 +30,7 @@ pub fn strengthen(
     receipt: *Receipt,
 ) Error!void {
     receipt.* = .{};
-    if (items.len == 0 or items.len > receipt.items.len)
+    if (items.len == 0 or items.len > tables.disc_progression.exp_item_count)
         return error.InvalidItems;
 
     const player = mutation.read();
@@ -45,10 +44,10 @@ pub fn strengthen(
     if (@intFromEnum(disc.level) >= cap.level)
         return error.LevelCapReached;
 
+    var costs: progression.Costs = .{};
     var total_exp: u64 = 0;
     for (items) |item| {
-        if (item.quantity <= 0)
-            return error.InvalidItems;
+        try costs.items.add(item.id, item.quantity);
         const item_exp = tables.disc_progression.expItem(item.id) orelse
             return error.InvalidItems;
         total_exp = std.math.add(
@@ -59,8 +58,6 @@ pub fn strengthen(
         ) catch
             return error.InvalidItems;
     }
-    try progression.validateItemQuantities(player, items);
-
     var level: u16 = @intFromEnum(disc.level);
     var exp: u32 = @intFromEnum(disc.exp);
     var remaining_exp = total_exp;
@@ -78,28 +75,16 @@ pub fn strengthen(
         }
     }
 
-    const gained_exp = total_exp - remaining_exp;
     const gold_factor = tables.disc_progression.strengthenGoldPer1000Exp(definition.rarity) orelse
         return error.InvalidDisc;
-    const gold = std.math.cast(i32, std.math.divCeil(
-        u64,
-        gained_exp * gold_factor,
-        1000,
-    ) catch unreachable) orelse return error.InvalidItems;
-    if (player.resourceQuantity(tables.disc_progression.gold_id) < gold)
-        return error.InsufficientResources;
+    try costs.addExpGold(total_exp - remaining_exp, gold_factor);
+    try costs.validate(player);
 
     const writable = mutation.modify(.{
         .discs = true,
     });
     const writable_disc = ownedDisc(writable, disc_id) orelse unreachable;
-    for (items, 0..) |item, index| {
-        writable.consumeItem(item.id, item.quantity) catch unreachable;
-        receipt.items[index] = .{ .id = item.id, .quantity = -item.quantity };
-    }
-    receipt.item_count = @intCast(items.len);
-    writable.consumeResource(tables.disc_progression.gold_id, gold) catch unreachable;
-    receipt.gold = -gold;
+    costs.apply(writable, receipt);
     writable_disc.level = @enumFromInt(level);
     writable_disc.exp = @enumFromInt(exp);
 
@@ -109,33 +94,65 @@ pub fn strengthen(
 }
 
 pub fn promote(mutation: *Mutation, disc_id: u32, receipt: *Receipt) Error!void {
+    return promoteAuto(mutation, disc_id, &.{}, receipt);
+}
+
+pub fn promoteAuto(
+    mutation: *Mutation,
+    disc_id: u32,
+    items: []const ItemAmount,
+    receipt: *Receipt,
+) Error!void {
     receipt.* = .{};
     const player = mutation.read();
     const definition = tables.disc.definition(disc_id) orelse
         return error.InvalidDisc;
     const disc = ownedDiscConst(player, disc_id) orelse
         return error.InvalidDisc;
-    const current_phase: u8 = @intFromEnum(disc.phase);
-    const current_cap = tables.disc_progression.phaseCap(definition.rarity, current_phase) orelse
+    const old_level = @intFromEnum(disc.level);
+    var level = old_level;
+    var exp = @intFromEnum(disc.exp);
+    var phase = @intFromEnum(disc.phase);
+    var cap = tables.disc_progression.phaseCap(definition.rarity, phase) orelse
         return error.InvalidDisc;
-    if (@intFromEnum(disc.level) < current_cap.level)
-        return error.LevelNotReached;
+    var costs: progression.Costs = .{};
+    var budget = try progression.TierExp.init(items, tables.disc_progression.expItem, &costs);
+    while (true) {
+        if (level < cap.level and budget.empty()) return error.LevelNotReached;
+        var needed: u32 = 0;
+        while (level < cap.level) {
+            level += 1;
+            const step = tables.disc_progression.strengthenCost(definition.strengthen_group, level) orelse
+                return error.InvalidDisc;
+            needed += step - exp;
+            exp = 0;
+        }
+        try budget.fill(needed);
 
-    const target_phase = std.math.add(u8, current_phase, 1) catch
-        return error.MaximumPhaseReached;
-    const target_cap = tables.disc_progression.phaseCap(definition.rarity, target_phase) orelse
-        return error.MaximumPhaseReached;
-    if (@intFromEnum(player.basic.level) < target_cap.player_level)
-        return error.PlayerLevelNotMet;
-    const cost = tables.disc_progression.promotion(definition.promote_group, target_phase) orelse
-        return error.MaximumPhaseReached;
-    try validateCosts(player, cost.costs[0..cost.cost_count], cost.gold);
+        phase += 1;
+        cap = tables.disc_progression.phaseCap(definition.rarity, phase) orelse
+            return error.MaximumPhaseReached;
+        if (@intFromEnum(player.basic.level) < cap.player_level) return error.PlayerLevelNotMet;
+        const cost = tables.disc_progression.promotion(definition.promote_group, phase) orelse
+            return error.MaximumPhaseReached;
+        try costs.addGold(cost.gold);
+        for (cost.costs[0..cost.cost_count]) |item| try costs.items.add(item.item_id, item.quantity);
+        if (budget.empty()) break;
+    }
+    const gold_factor = tables.disc_progression.strengthenGoldPer1000Exp(definition.rarity) orelse
+        return error.InvalidDisc;
+    try costs.addExpGold(budget.used, gold_factor);
+    try costs.validate(player);
 
     const writable = mutation.modify(.{
         .discs = true,
     });
-    applyCosts(writable, cost.costs[0..cost.cost_count], cost.gold, receipt);
-    ownedDisc(writable, disc_id).?.phase = @enumFromInt(target_phase);
+    costs.apply(writable, receipt);
+    const writable_disc = ownedDisc(writable, disc_id).?;
+    writable_disc.level = @enumFromInt(level);
+    writable_disc.exp = @enumFromInt(exp);
+    writable_disc.phase = @enumFromInt(phase);
+    missions.trigger(mutation, .disc_strengthen, level - old_level, 0);
 }
 
 pub fn limitBreak(mutation: *Mutation, disc_id: u32, quantity: u32, receipt: *Receipt) Error!void {
@@ -180,28 +197,4 @@ fn ownedDiscConst(player: *const Player, id: u32) ?*const Player.Disc {
     }
 
     return null;
-}
-
-fn validateCosts(player: *const Player, costs: []const tables.disc_progression.Cost, gold: i32) Error!void {
-    if (gold < 0 or player.resourceQuantity(tables.disc_progression.gold_id) < gold)
-        return error.InsufficientResources;
-    for (costs) |cost| {
-        if (cost.quantity < 0 or player.itemQuantity(cost.item_id) < cost.quantity)
-            return error.InsufficientResources;
-    }
-}
-
-fn applyCosts(
-    player: *Player,
-    costs: []const tables.disc_progression.Cost,
-    gold: i32,
-    receipt: *Receipt,
-) void {
-    for (costs, 0..) |cost, index| {
-        player.consumeItem(cost.item_id, cost.quantity) catch unreachable;
-        receipt.items[index] = .{ .id = cost.item_id, .quantity = -cost.quantity };
-    }
-    receipt.item_count = @intCast(costs.len);
-    player.consumeResource(tables.disc_progression.gold_id, gold) catch unreachable;
-    receipt.gold = -gold;
 }

@@ -14,7 +14,6 @@ const tables = @import("../tables.zig");
 // `CharacterAdvance` currently provides advancement requirements and costs
 // only, the table has no reward fields (at least yet).
 
-pub const max_item_changes = progression.max_item_changes;
 pub const max_talent_changes = tables.character_progression.max_talent_changes;
 
 pub const Error = error{
@@ -32,6 +31,7 @@ pub const Error = error{
 } || Allocator.Error;
 
 pub const ItemAmount = progression.ItemAmount;
+pub const ItemList = progression.ItemList;
 
 pub const Receipt = struct {
     progression: progression.Receipt = .{},
@@ -56,7 +56,7 @@ pub fn upgrade(
     receipt: *Receipt,
 ) Error!void {
     receipt.* = .{};
-    if (items.len == 0 or items.len > max_item_changes)
+    if (items.len == 0 or items.len > tables.character_progression.exp_item_count)
         return error.InvalidItems;
 
     const player = mutation.read();
@@ -68,10 +68,10 @@ pub fn upgrade(
     if (character.level() >= cap)
         return error.LevelCapReached;
 
+    var costs: progression.Costs = .{};
     var total_exp: u64 = 0;
     for (items) |item| {
-        if (item.quantity <= 0)
-            return error.InvalidItems;
+        try costs.items.add(item.id, item.quantity);
         const item_exp = tables.character_progression.expItem(item.id) orelse
             return error.InvalidItems;
         total_exp = std.math.add(
@@ -82,8 +82,6 @@ pub fn upgrade(
         ) catch
             return error.InvalidItems;
     }
-    try progression.validateItemQuantities(player, items);
-
     var level: u8 = @intCast(character.level());
     var exp: u32 = character.exp();
     var remaining_exp = total_exp;
@@ -101,28 +99,14 @@ pub fn upgrade(
         }
     }
 
-    const used_exp = total_exp - remaining_exp;
-    const gold_u64 = std.math.divCeil(
-        u64,
-        used_exp * tables.character_progression.level_gold_per_1000_exp,
-        1000,
-    ) catch unreachable;
-    const gold = std.math.cast(i32, gold_u64) orelse
-        return error.InvalidItems;
-    if (player.resourceQuantity(tables.character_progression.gold_id) < gold)
-        return error.InsufficientResources;
+    try costs.addExpGold(total_exp - remaining_exp, tables.character_progression.level_gold_per_1000_exp);
+    try costs.validate(player);
 
     const writable = mutation.modify(.{
         .characters = true,
     });
     const writable_character = writable.characters.getMut(character_id) orelse unreachable;
-    for (items, 0..) |item, index| {
-        writable.consumeItem(item.id, item.quantity) catch unreachable;
-        receipt.progression.items[index] = .{ .id = item.id, .quantity = -item.quantity };
-    }
-    receipt.progression.item_count = @intCast(items.len);
-    writable.consumeResource(tables.character_progression.gold_id, gold) catch unreachable;
-    receipt.progression.gold = -gold;
+    costs.apply(writable, &receipt.progression);
     writable_character.bits.level = @enumFromInt(level);
     writable_character.bits.exp = @enumFromInt(exp);
 
@@ -137,40 +121,68 @@ pub fn advance(
     character_id: u32,
     receipt: *Receipt,
 ) Error!void {
+    return advanceAuto(mutation, allocator, character_id, &.{}, receipt);
+}
+
+pub fn advanceAuto(
+    mutation: *Mutation,
+    allocator: Allocator,
+    character_id: u32,
+    items: []const ItemAmount,
+    receipt: *Receipt,
+) Error!void {
     receipt.* = .{};
     const definition = tables.character_progression.character(character_id) orelse
         return error.InvalidCharacter;
     const player = mutation.read();
     const character = player.characters.get(character_id) orelse
         return error.InvalidCharacter;
-    const current_advance: u8 = @intCast(character.advance());
-    const current_cap = tables.character_progression.levelCap(current_advance) orelse
-        return error.InvalidCharacter;
-    if (character.level() < current_cap)
-        return error.ConditionsNotMet;
+    const old_level = character.level();
+    var level: u8 = @intCast(old_level);
+    var exp = character.exp();
+    var tier: u8 = @intCast(character.advance());
+    var costs: progression.Costs = .{};
+    var budget = try progression.TierExp.init(items, tables.character_progression.expItem, &costs);
+    while (true) {
+        const cap = tables.character_progression.levelCap(tier) orelse return error.InvalidCharacter;
+        if (level < cap and budget.empty()) return error.ConditionsNotMet;
+        var needed: u32 = 0;
+        while (level < cap) {
+            level += 1;
+            const step = tables.character_progression.levelCost(level) orelse return error.InvalidCharacter;
+            needed += step - exp;
+            exp = 0;
+        }
+        try budget.fill(needed);
 
-    const target_advance = std.math.add(u8, current_advance, 1) catch
-        return error.MaximumReached;
-    const required_player_level = tables.character_progression.advanceRequiredPlayerLevel(target_advance) orelse
-        return error.MaximumReached;
-    if (@intFromEnum(player.basic.level) < required_player_level)
-        return error.PlayerLevelNotMet;
-    const cost = tables.character_progression.advance(definition.advance_materials, target_advance) orelse
-        return error.MaximumReached;
-    try validateCosts(player, cost.costs[0..cost.cost_count], cost.gold);
+        tier += 1;
+        const required = tables.character_progression.advanceRequiredPlayerLevel(tier) orelse
+            return error.MaximumReached;
+        if (@intFromEnum(player.basic.level) < required) return error.PlayerLevelNotMet;
+        const cost = tables.character_progression.advance(definition.advance_materials, tier) orelse
+            return error.MaximumReached;
+        try costs.addGold(cost.gold);
+        for (cost.costs[0..cost.cost_count]) |item| try costs.items.add(item.item_id, item.quantity);
+        if (budget.empty()) break;
+    }
+    try costs.addExpGold(budget.used, tables.character_progression.level_gold_per_1000_exp);
+    try costs.validate(player);
 
     const writable = mutation.modify(.{
         .characters = true,
     });
     const writable_character = writable.characters.getMut(character_id) orelse unreachable;
-    if (target_advance >= definition.advance_skin_unlock_level) {
+    if (tier >= definition.advance_skin_unlock_level) {
         receipt.unlocked_advance_skin = try writable.unlockAdvanceSkin(allocator, character_id);
         if (receipt.unlocked_advance_skin)
             mutation.recordHandbookType(tables.handbook.skin_type);
     }
 
-    applyCosts(writable, cost.costs[0..cost.cost_count], cost.gold, receipt);
-    writable_character.bits.advance = @enumFromInt(target_advance);
+    costs.apply(writable, &receipt.progression);
+    writable_character.bits.level = @enumFromInt(level);
+    writable_character.bits.exp = @enumFromInt(exp);
+    writable_character.bits.advance = @enumFromInt(tier);
+    missions.trigger(mutation, .character_upgrade, level - old_level, 0);
 }
 
 pub fn upgradeSkill(
@@ -192,12 +204,15 @@ pub fn upgradeSkill(
         return error.MaximumReached;
     if (character.advance() < cost.required_advance)
         return error.ConditionsNotMet;
-    try validateCosts(player, cost.costs[0..cost.cost_count], cost.gold);
+    var costs: progression.Costs = .{};
+    try costs.addGold(cost.gold);
+    for (cost.costs[0..cost.cost_count]) |item| try costs.items.add(item.item_id, item.quantity);
+    try costs.validate(player);
 
     const writable = mutation.modify(.{
         .characters = true,
     });
-    applyCosts(writable, cost.costs[0..cost.cost_count], cost.gold, receipt);
+    costs.apply(writable, &receipt.progression);
     writable.characters.getMut(character_id).?.setSkillLevel(skill, target_level);
 }
 
@@ -350,30 +365,6 @@ pub fn setTalentBackground(mutation: *Mutation, character_id: u32, group_id: u32
         return error.TalentGroupLocked;
     if (character.talent_background != group.background)
         mutation.modify(.{ .characters = true }).characters.getMut(group.character_id).?.talent_background = group.background;
-}
-
-fn validateCosts(player: *const Player, costs: []const tables.character_progression.Cost, gold: i32) Error!void {
-    if (gold < 0 or player.resourceQuantity(tables.character_progression.gold_id) < gold)
-        return error.InsufficientResources;
-    for (costs) |cost| {
-        if (cost.quantity < 0 or player.itemQuantity(cost.item_id) < cost.quantity)
-            return error.InsufficientResources;
-    }
-}
-
-fn applyCosts(
-    player: *Player,
-    costs: []const tables.character_progression.Cost,
-    gold: i32,
-    receipt: *Receipt,
-) void {
-    for (costs, 0..) |cost, index| {
-        player.consumeItem(cost.item_id, cost.quantity) catch unreachable;
-        receipt.progression.items[index] = .{ .id = cost.item_id, .quantity = -cost.quantity };
-    }
-    receipt.progression.item_count = @intCast(costs.len);
-    player.consumeResource(tables.character_progression.gold_id, gold) catch unreachable;
-    receipt.progression.gold = -gold;
 }
 
 fn validateTalentGroup(character: *const Player.Character, group: *const tables.character_progression.TalentGroup) Error!void {

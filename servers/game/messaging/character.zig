@@ -1,4 +1,3 @@
-const std = @import("std");
 const change_info = @import("../view/change_info.zig");
 const Player = @import("../store/Player.zig");
 const progression = @import("../gameplay/character_progression.zig");
@@ -10,36 +9,13 @@ const Scope = @import("../Scope.zig");
 pub fn char_upgrade_req(scope: *Scope) !void {
     const request = try scope.source.read(proto.pb.CharUpgradeReq);
 
-    var items: [progression.max_item_changes]progression.ItemAmount = undefined;
-    var item_count: usize = 0;
+    var items: progression.ItemList = .{};
     var requested_items = request.Items;
-    while (try requested_items.next()) |item| {
-        if (item.Tid == 0 or item.Qty <= 0)
-            return scope.reject(.invalid_req);
-
-        var merged = false;
-        for (items[0..item_count]) |*existing| {
-            if (existing.id != item.Tid)
-                continue;
-            existing.quantity = std.math.add(i32, existing.quantity, item.Qty) catch
-                return scope.reject(.invalid_req);
-            merged = true;
-
-            break;
-        }
-
-        if (merged)
-            continue;
-
-        if (item_count == items.len)
-            return scope.reject(.invalid_req);
-
-        items[item_count] = .{ .id = item.Tid, .quantity = item.Qty };
-        item_count += 1;
-    }
+    while (try requested_items.next()) |item|
+        items.add(item.Tid, item.Qty) catch return scope.reject(.invalid_req);
 
     var receipt: progression.Receipt = .{};
-    progression.upgrade(scope.mutation(), request.CharId, items[0..item_count], &receipt) catch |err| switch (err) {
+    progression.upgrade(scope.mutation(), request.CharId, items.slice(), &receipt) catch |err| switch (err) {
         error.LevelCapReached, error.MaximumReached => return scope.reject(.char_max_level),
         error.InsufficientResources => return scope.reject(.cond_check),
         error.InvalidCharacter, error.InvalidItems => return scope.reject(.invalid_req),
@@ -60,17 +36,43 @@ pub fn char_advance_req(scope: *Scope) !void {
     const request = try scope.source.read(proto.pb.UI32);
 
     var receipt: progression.Receipt = .{};
-    progression.advance(scope.mutation(), scope.gpa, request.Value, &receipt) catch |err| switch (err) {
-        error.ConditionsNotMet => return scope.reject(.char_cond_max_advance),
-        error.PlayerLevelNotMet => return scope.reject(.char_world_class_cond_not_met),
-        error.MaximumReached => return scope.reject(.char_max_advance),
-        error.InsufficientResources => return scope.reject(.cond_check),
-        error.InvalidCharacter => return scope.reject(.invalid_req),
-        else => |other| return other,
-    };
+    progression.advance(scope.mutation(), scope.gpa, request.Value, &receipt) catch |err|
+        return rejectAdvance(scope, err);
 
     var change: change_info.Progression = .{};
     try scope.respond(try change.build(&receipt.progression, scope.arena));
+}
+
+pub fn char_advance_auto_req(scope: *Scope) !void {
+    const request = try scope.source.read(proto.pb.CharAdvanceAutoReq);
+    var items: progression.ItemList = .{};
+    var requested_items = request.Items;
+    while (try requested_items.next()) |item|
+        items.add(item.Tid, item.Qty) catch return scope.reject(.invalid_req);
+
+    var receipt: progression.Receipt = .{};
+    progression.advanceAuto(scope.mutation(), scope.gpa, request.CharId, items.slice(), &receipt) catch |err|
+        return rejectAdvance(scope, err);
+
+    const character = scope.player.characters.get(request.CharId) orelse unreachable;
+    var change: change_info.Progression = .{};
+    try scope.respond(proto.pb.CharAdvanceAutoResp{
+        .Level = character.level(),
+        .Exp = character.exp(),
+        .Advance = character.advance(),
+        .Change = try change.build(&receipt.progression, scope.arena),
+    });
+}
+
+fn rejectAdvance(scope: *Scope, err: progression.Error) !void {
+    return switch (err) {
+        error.ConditionsNotMet => scope.reject(.char_cond_max_advance),
+        error.PlayerLevelNotMet => scope.reject(.char_world_class_cond_not_met),
+        error.MaximumReached => scope.reject(.char_max_advance),
+        error.InsufficientResources => scope.reject(.cond_check),
+        error.InvalidCharacter, error.InvalidItems => scope.reject(.invalid_req),
+        else => err,
+    };
 }
 
 pub fn char_skill_upgrade_req(scope: *Scope) !void {
