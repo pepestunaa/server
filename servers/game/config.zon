@@ -1,7 +1,8 @@
 .{
-    // Receive and send buffer sizes, in bytes.
+    // Buffer sizes in bytes. A full Recruitment collection, including
+    // affinity quests and duplicate rewards, takes about 18 KiB at login.
     .recv_buffer_size = 16384,
-    .send_buffer_size = 16384,
+    .send_buffer_size = 32768,
 
     // Mark every guide group as completed, allowing
     // gender and nickname selection without entering the prologue flow.

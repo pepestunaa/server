@@ -162,6 +162,7 @@ fn serve(
 //
 
 test {
+    _ = agent_zone;
     _ = @import("gameplay/gacha.zig");
     _ = @import("gameplay/mall.zig");
     _ = @import("gameplay/progression.zig");

@@ -543,3 +543,64 @@ fn findHeader(request: *const std.http.Server.Request, name: []const u8) ?[]cons
 
     return null;
 }
+
+test "login fits the send buffer with a full Recruitment collection" {
+    const testing = std.testing;
+    const gameplay = @import("gameplay.zig");
+    const player_data = @import("messaging/player_data.zig");
+    const gpa = testing.allocator;
+    const timestamp: Io.Timestamp = .fromNanoseconds(1_797_134_400 * std.time.ns_per_s);
+    const now = timestamp.toSeconds();
+
+    var player = Player.init(1);
+    defer player.deinit(gpa);
+    var registration: gameplay.mutation = .init(&player);
+    try gameplay.registration.register(&registration, gpa, "Collector", .female, timestamp);
+    if (config.skip_tutorial) try player.completeGuides(gpa, &tables.guide_group.all_ids);
+
+    // Include duplicates so the login also carries fragments and Disc items.
+    var seen: std.AutoHashMapUnmanaged(u32, void) = .empty;
+    defer seen.deinit(gpa);
+    var changes: gameplay_progression.Changes = .{};
+    for (&tables.gacha.banners) |*banner| {
+        const pools = [_][]const tables.gacha.PackageEntry{
+            banner.a_pool, banner.a_up_pool, banner.b_pool, banner.b_up_pool, banner.b_guarantee_pool, banner.c_pool,
+        };
+        for (pools) |pool| for (pool) |entry| {
+            if ((try seen.getOrPut(gpa, entry.goods_id)).found_existing) continue;
+            const card: tables.gacha.Card = .{
+                .id = entry.goods_id,
+                .class = tables.gacha.maybeClassifyCard(entry.goods_id) orelse return error.UnknownRecruitmentCard,
+            };
+            var mutation: gameplay.mutation = .init(&player);
+            var receipt: gameplay.reward.GachaReceipt = .{};
+            try gameplay.reward.grantCards(&mutation, gpa, &.{ card, card }, now, &receipt);
+            try gameplay_progression.finalize(&mutation, gpa, now, &changes);
+        };
+    }
+
+    var arena = std.heap.ArenaAllocator.init(gpa);
+    defer arena.deinit();
+    var buffers: Buffers = .{};
+    var writer = Io.Writer.fixed(&buffers.staging);
+    var response: Scope.Response = .{ .writer = &writer };
+    var scope: Scope = .{
+        .io = testing.io,
+        .gpa = gpa,
+        .arena = arena.allocator(),
+        .timestamp = timestamp,
+        .now = now,
+        .source = .{ .id = .player_data_req, .body = "" },
+        .sink = .{ .response = &response },
+        .player = &player,
+        .mutation_state = .init(&player),
+        .session = null,
+        .auth = undefined,
+        .player_cache = undefined,
+    };
+    try player_data.player_data_req(&scope);
+    try gameplay_progression.finalize(scope.mutation(), gpa, now, &changes);
+    try progression_notify.send(&scope, &changes);
+    const body = try response.finish(scope.arena);
+    try testing.expect(body.len + session.overhead <= buffers.cipher.len);
+}
