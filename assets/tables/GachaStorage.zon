@@ -74,4 +74,17 @@
         .b_type_prob = 800,
         .b_type_guarantee_prob = 10000,
     },
+    .{
+        .id = 6,
+        .name = "GachaStorage.CharacterCardRewardPool.1",
+        .default_id = 516,
+        .default_qty = 1,
+        .cost_id = 2,
+        .cost_qty = 300,
+        .once_preferred = "[{\"516\":1}]",
+        .ten_times_preferred = "[{\"516\":10}]",
+        .a_type_group = 101,
+        .b_type_prob = 800,
+        .b_type_guarantee_prob = 5000,
+    },
 }

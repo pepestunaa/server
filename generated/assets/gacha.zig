@@ -82,6 +82,9 @@ const package_1001 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1002 = [_]PackageEntry{
@@ -132,6 +135,9 @@ const package_2001 = [_]PackageEntry{
     .{ .goods_id = 214006, .weight = 100 },
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2002 = [_]PackageEntry{
@@ -222,6 +228,8 @@ const package_1014401 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1014402 = [_]PackageEntry{
@@ -279,6 +287,8 @@ const package_2014401 = [_]PackageEntry{
     .{ .goods_id = 214006, .weight = 100 },
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2014402 = [_]PackageEntry{
@@ -317,6 +327,8 @@ const package_1015501 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1015502 = [_]PackageEntry{
@@ -374,6 +386,8 @@ const package_2015501 = [_]PackageEntry{
     .{ .goods_id = 214006, .weight = 100 },
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2015502 = [_]PackageEntry{
@@ -411,6 +425,9 @@ const package_1011901 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1011902 = [_]PackageEntry{
@@ -467,6 +484,9 @@ const package_2011901 = [_]PackageEntry{
     .{ .goods_id = 214006, .weight = 100 },
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2011902 = [_]PackageEntry{
@@ -505,6 +525,9 @@ const package_1013401 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1013402 = [_]PackageEntry{
@@ -562,6 +585,9 @@ const package_2013401 = [_]PackageEntry{
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
     .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2013402 = [_]PackageEntry{
@@ -599,6 +625,9 @@ const package_1014901 = [_]PackageEntry{
     .{ .goods_id = 132, .weight = 100 },
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1014902 = [_]PackageEntry{
@@ -655,6 +684,9 @@ const package_2014901 = [_]PackageEntry{
     .{ .goods_id = 214027, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
     .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2014902 = [_]PackageEntry{
@@ -693,6 +725,8 @@ const package_1013301 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
 };
 
 const package_1013302 = [_]PackageEntry{
@@ -750,6 +784,8 @@ const package_2013301 = [_]PackageEntry{
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
     .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
 };
 
 const package_2013302 = [_]PackageEntry{
@@ -788,6 +824,9 @@ const package_1015801 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1015802 = [_]PackageEntry{
@@ -845,6 +884,9 @@ const package_2015801 = [_]PackageEntry{
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
     .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2015802 = [_]PackageEntry{
@@ -882,6 +924,9 @@ const package_1012501 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1012502 = [_]PackageEntry{
@@ -938,6 +983,9 @@ const package_2012501 = [_]PackageEntry{
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
     .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2012502 = [_]PackageEntry{
@@ -976,6 +1024,9 @@ const package_1011001 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1011002 = [_]PackageEntry{
@@ -1033,6 +1084,9 @@ const package_2011001 = [_]PackageEntry{
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
     .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2011002 = [_]PackageEntry{
@@ -1070,6 +1124,9 @@ const package_1013501 = [_]PackageEntry{
     .{ .goods_id = 132, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1013502 = [_]PackageEntry{
@@ -1126,6 +1183,9 @@ const package_2013501 = [_]PackageEntry{
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
     .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2013502 = [_]PackageEntry{
@@ -1164,6 +1224,9 @@ const package_1015901 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1015902 = [_]PackageEntry{
@@ -1221,6 +1284,9 @@ const package_2015901 = [_]PackageEntry{
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
     .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2015902 = [_]PackageEntry{
@@ -1258,6 +1324,9 @@ const package_1014101 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1014102 = [_]PackageEntry{
@@ -1314,6 +1383,9 @@ const package_2014101 = [_]PackageEntry{
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
     .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2014102 = [_]PackageEntry{
@@ -1352,6 +1424,9 @@ const package_2014301 = [_]PackageEntry{
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
     .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2014302 = [_]PackageEntry{
@@ -1390,6 +1465,9 @@ const package_1014301 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1014302 = [_]PackageEntry{
@@ -1446,6 +1524,9 @@ const package_2013201 = [_]PackageEntry{
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
     .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2013202 = [_]PackageEntry{
@@ -1483,6 +1564,9 @@ const package_1013201 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1013202 = [_]PackageEntry{
@@ -1540,6 +1624,9 @@ const package_1013001 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1013002 = [_]PackageEntry{
@@ -1597,6 +1684,9 @@ const package_2013001 = [_]PackageEntry{
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
     .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2013002 = [_]PackageEntry{
@@ -1634,6 +1724,9 @@ const package_1015601 = [_]PackageEntry{
     .{ .goods_id = 132, .weight = 100 },
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1015602 = [_]PackageEntry{
@@ -1690,6 +1783,9 @@ const package_2015601 = [_]PackageEntry{
     .{ .goods_id = 214027, .weight = 100 },
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2015602 = [_]PackageEntry{
@@ -1728,6 +1824,9 @@ const package_1014501 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1014502 = [_]PackageEntry{
@@ -1785,6 +1884,9 @@ const package_2014501 = [_]PackageEntry{
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
     .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2014502 = [_]PackageEntry{
@@ -1823,6 +1925,8 @@ const package_1114401 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1114402 = [_]PackageEntry{
@@ -1880,6 +1984,8 @@ const package_2114401 = [_]PackageEntry{
     .{ .goods_id = 214006, .weight = 100 },
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2114402 = [_]PackageEntry{
@@ -1918,6 +2024,9 @@ const package_1011501 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1011502 = [_]PackageEntry{
@@ -1975,6 +2084,9 @@ const package_2011501 = [_]PackageEntry{
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
     .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2011502 = [_]PackageEntry{
@@ -2013,6 +2125,8 @@ const package_1115501 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1115502 = [_]PackageEntry{
@@ -2070,6 +2184,8 @@ const package_2115501 = [_]PackageEntry{
     .{ .goods_id = 214006, .weight = 100 },
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2115502 = [_]PackageEntry{
@@ -2108,6 +2224,9 @@ const package_1011401 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1011402 = [_]PackageEntry{
@@ -2165,6 +2284,9 @@ const package_2011401 = [_]PackageEntry{
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
     .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2011402 = [_]PackageEntry{
@@ -2203,6 +2325,9 @@ const package_1014001 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1014002 = [_]PackageEntry{
@@ -2260,6 +2385,9 @@ const package_2014001 = [_]PackageEntry{
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
     .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2014002 = [_]PackageEntry{
@@ -2297,6 +2425,9 @@ const package_1111901 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1111902 = [_]PackageEntry{
@@ -2353,6 +2484,9 @@ const package_2111901 = [_]PackageEntry{
     .{ .goods_id = 214027, .weight = 100 },
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2111902 = [_]PackageEntry{
@@ -2390,6 +2524,9 @@ const package_1114101 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1114102 = [_]PackageEntry{
@@ -2446,6 +2583,9 @@ const package_2114101 = [_]PackageEntry{
     .{ .goods_id = 214006, .weight = 100 },
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2114102 = [_]PackageEntry{
@@ -2484,6 +2624,9 @@ const package_1016001 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1016002 = [_]PackageEntry{
@@ -2541,6 +2684,9 @@ const package_2016001 = [_]PackageEntry{
     .{ .goods_id = 214006, .weight = 100 },
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2016002 = [_]PackageEntry{
@@ -2579,6 +2725,7 @@ const package_1113301 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
 };
 
 const package_1113302 = [_]PackageEntry{
@@ -2636,6 +2783,8 @@ const package_2113301 = [_]PackageEntry{
     .{ .goods_id = 214006, .weight = 100 },
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
 };
 
 const package_2113302 = [_]PackageEntry{
@@ -2674,6 +2823,9 @@ const package_1113401 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1113402 = [_]PackageEntry{
@@ -2731,6 +2883,9 @@ const package_2113401 = [_]PackageEntry{
     .{ .goods_id = 214006, .weight = 100 },
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2113402 = [_]PackageEntry{
@@ -2769,6 +2924,9 @@ const package_1015701 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1015702 = [_]PackageEntry{
@@ -2826,6 +2984,9 @@ const package_2015701 = [_]PackageEntry{
     .{ .goods_id = 214006, .weight = 100 },
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2015702 = [_]PackageEntry{
@@ -2864,6 +3025,9 @@ const package_1013701 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1013702 = [_]PackageEntry{
@@ -2921,6 +3085,9 @@ const package_2013701 = [_]PackageEntry{
     .{ .goods_id = 214006, .weight = 100 },
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2013702 = [_]PackageEntry{
@@ -2959,6 +3126,9 @@ const package_1013901 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1013902 = [_]PackageEntry{
@@ -3016,6 +3186,9 @@ const package_2013901 = [_]PackageEntry{
     .{ .goods_id = 214006, .weight = 100 },
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2013902 = [_]PackageEntry{
@@ -3054,6 +3227,7 @@ const package_1111001 = [_]PackageEntry{
     .{ .goods_id = 135, .weight = 100 },
     .{ .goods_id = 149, .weight = 100 },
     .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1111002 = [_]PackageEntry{
@@ -3111,6 +3285,7 @@ const package_2111001 = [_]PackageEntry{
     .{ .goods_id = 214006, .weight = 100 },
     .{ .goods_id = 214036, .weight = 100 },
     .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
 };
 
 const package_2111002 = [_]PackageEntry{
@@ -3123,6 +3298,58 @@ const package_2111002 = [_]PackageEntry{
     .{ .goods_id = 213009, .weight = 100 },
     .{ .goods_id = 213010, .weight = 100 },
     .{ .goods_id = 213011, .weight = 100 },
+    .{ .goods_id = 213014, .weight = 100 },
+    .{ .goods_id = 213015, .weight = 100 },
+    .{ .goods_id = 213016, .weight = 100 },
+    .{ .goods_id = 213017, .weight = 100 },
+    .{ .goods_id = 213018, .weight = 100 },
+    .{ .goods_id = 213019, .weight = 100 },
+    .{ .goods_id = 213020, .weight = 100 },
+};
+
+const package_100101 = [_]PackageEntry{
+    .{ .goods_id = 125, .weight = 100 },
+    .{ .goods_id = 141, .weight = 100 },
+    .{ .goods_id = 119, .weight = 100 },
+    .{ .goods_id = 132, .weight = 100 },
+    .{ .goods_id = 135, .weight = 100 },
+    .{ .goods_id = 149, .weight = 100 },
+    .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+};
+
+const package_100102 = [_]PackageEntry{
+    .{ .goods_id = 113, .weight = 100 },
+    .{ .goods_id = 111, .weight = 100 },
+    .{ .goods_id = 127, .weight = 100 },
+    .{ .goods_id = 103, .weight = 100 },
+    .{ .goods_id = 108, .weight = 100 },
+    .{ .goods_id = 126, .weight = 100 },
+    .{ .goods_id = 112, .weight = 100 },
+    .{ .goods_id = 120, .weight = 100 },
+    .{ .goods_id = 123, .weight = 100 },
+    .{ .goods_id = 150, .weight = 100 },
+    .{ .goods_id = 117, .weight = 100 },
+    .{ .goods_id = 107, .weight = 100 },
+    .{ .goods_id = 147, .weight = 100 },
+    .{ .goods_id = 118, .weight = 100 },
+    .{ .goods_id = 142, .weight = 100 },
+    .{ .goods_id = 116, .weight = 100 },
+};
+
+const package_100103 = [_]PackageEntry{
+    .{ .goods_id = 213003, .weight = 100 },
+    .{ .goods_id = 213004, .weight = 100 },
+    .{ .goods_id = 213005, .weight = 100 },
+    .{ .goods_id = 213006, .weight = 100 },
+    .{ .goods_id = 213007, .weight = 100 },
+    .{ .goods_id = 213008, .weight = 100 },
+    .{ .goods_id = 213009, .weight = 100 },
+    .{ .goods_id = 213010, .weight = 100 },
+    .{ .goods_id = 213011, .weight = 100 },
+    .{ .goods_id = 213012, .weight = 100 },
+    .{ .goods_id = 213013, .weight = 100 },
     .{ .goods_id = 213014, .weight = 100 },
     .{ .goods_id = 213015, .weight = 100 },
     .{ .goods_id = 213016, .weight = 100 },
@@ -3151,6 +3378,7 @@ const package_1016201 = [_]PackageEntry{
     .{ .goods_id = 156, .weight = 100 },
     .{ .goods_id = 144, .weight = 100 },
     .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
 };
 
 const package_1016202 = [_]PackageEntry{
@@ -3185,6 +3413,552 @@ const package_1016203 = [_]PackageEntry{
     .{ .goods_id = 213014, .weight = 100 },
     .{ .goods_id = 213015, .weight = 100 },
     .{ .goods_id = 213016, .weight = 100 },
+    .{ .goods_id = 213017, .weight = 100 },
+    .{ .goods_id = 213018, .weight = 100 },
+    .{ .goods_id = 213019, .weight = 100 },
+    .{ .goods_id = 213020, .weight = 100 },
+};
+
+const package_2016211 = [_]PackageEntry{
+    .{ .goods_id = 214066, .weight = 100 },
+};
+
+const package_2016212 = [_]PackageEntry{
+    .{ .goods_id = 213005, .weight = 100 },
+    .{ .goods_id = 213020, .weight = 100 },
+};
+
+const package_2016201 = [_]PackageEntry{
+    .{ .goods_id = 214005, .weight = 100 },
+    .{ .goods_id = 214027, .weight = 100 },
+    .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214007, .weight = 100 },
+    .{ .goods_id = 214006, .weight = 100 },
+    .{ .goods_id = 214036, .weight = 100 },
+    .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
+};
+
+const package_2016202 = [_]PackageEntry{
+    .{ .goods_id = 213003, .weight = 100 },
+    .{ .goods_id = 213004, .weight = 100 },
+    .{ .goods_id = 213006, .weight = 100 },
+    .{ .goods_id = 213007, .weight = 100 },
+    .{ .goods_id = 213008, .weight = 100 },
+    .{ .goods_id = 213009, .weight = 100 },
+    .{ .goods_id = 213010, .weight = 100 },
+    .{ .goods_id = 213011, .weight = 100 },
+    .{ .goods_id = 213012, .weight = 100 },
+    .{ .goods_id = 213013, .weight = 100 },
+    .{ .goods_id = 213014, .weight = 100 },
+    .{ .goods_id = 213015, .weight = 100 },
+    .{ .goods_id = 213016, .weight = 100 },
+    .{ .goods_id = 213017, .weight = 100 },
+    .{ .goods_id = 213018, .weight = 100 },
+    .{ .goods_id = 213019, .weight = 100 },
+};
+
+const package_1111511 = [_]PackageEntry{
+    .{ .goods_id = 115, .weight = 100 },
+};
+
+const package_1111512 = [_]PackageEntry{
+    .{ .goods_id = 107, .weight = 100 },
+    .{ .goods_id = 116, .weight = 100 },
+};
+
+const package_1111501 = [_]PackageEntry{
+    .{ .goods_id = 125, .weight = 100 },
+    .{ .goods_id = 141, .weight = 100 },
+    .{ .goods_id = 119, .weight = 100 },
+    .{ .goods_id = 132, .weight = 100 },
+    .{ .goods_id = 135, .weight = 100 },
+    .{ .goods_id = 149, .weight = 100 },
+    .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
+};
+
+const package_1111502 = [_]PackageEntry{
+    .{ .goods_id = 113, .weight = 100 },
+    .{ .goods_id = 111, .weight = 100 },
+    .{ .goods_id = 127, .weight = 100 },
+    .{ .goods_id = 103, .weight = 100 },
+    .{ .goods_id = 108, .weight = 100 },
+    .{ .goods_id = 126, .weight = 100 },
+    .{ .goods_id = 112, .weight = 100 },
+    .{ .goods_id = 120, .weight = 100 },
+    .{ .goods_id = 123, .weight = 100 },
+    .{ .goods_id = 150, .weight = 100 },
+    .{ .goods_id = 117, .weight = 100 },
+    .{ .goods_id = 147, .weight = 100 },
+    .{ .goods_id = 118, .weight = 100 },
+    .{ .goods_id = 142, .weight = 100 },
+};
+
+const package_1111503 = [_]PackageEntry{
+    .{ .goods_id = 213003, .weight = 100 },
+    .{ .goods_id = 213004, .weight = 100 },
+    .{ .goods_id = 213005, .weight = 100 },
+    .{ .goods_id = 213006, .weight = 100 },
+    .{ .goods_id = 213007, .weight = 100 },
+    .{ .goods_id = 213008, .weight = 100 },
+    .{ .goods_id = 213009, .weight = 100 },
+    .{ .goods_id = 213010, .weight = 100 },
+    .{ .goods_id = 213011, .weight = 100 },
+    .{ .goods_id = 213012, .weight = 100 },
+    .{ .goods_id = 213013, .weight = 100 },
+    .{ .goods_id = 213014, .weight = 100 },
+    .{ .goods_id = 213015, .weight = 100 },
+    .{ .goods_id = 213016, .weight = 100 },
+    .{ .goods_id = 213017, .weight = 100 },
+    .{ .goods_id = 213018, .weight = 100 },
+    .{ .goods_id = 213019, .weight = 100 },
+    .{ .goods_id = 213020, .weight = 100 },
+};
+
+const package_2111511 = [_]PackageEntry{
+    .{ .goods_id = 214051, .weight = 100 },
+};
+
+const package_2111512 = [_]PackageEntry{
+    .{ .goods_id = 213006, .weight = 100 },
+    .{ .goods_id = 213014, .weight = 100 },
+};
+
+const package_2111501 = [_]PackageEntry{
+    .{ .goods_id = 214005, .weight = 100 },
+    .{ .goods_id = 214027, .weight = 100 },
+    .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214007, .weight = 100 },
+    .{ .goods_id = 214006, .weight = 100 },
+    .{ .goods_id = 214036, .weight = 100 },
+    .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
+};
+
+const package_2111502 = [_]PackageEntry{
+    .{ .goods_id = 213003, .weight = 100 },
+    .{ .goods_id = 213004, .weight = 100 },
+    .{ .goods_id = 213005, .weight = 100 },
+    .{ .goods_id = 213007, .weight = 100 },
+    .{ .goods_id = 213008, .weight = 100 },
+    .{ .goods_id = 213009, .weight = 100 },
+    .{ .goods_id = 213010, .weight = 100 },
+    .{ .goods_id = 213011, .weight = 100 },
+    .{ .goods_id = 213012, .weight = 100 },
+    .{ .goods_id = 213013, .weight = 100 },
+    .{ .goods_id = 213015, .weight = 100 },
+    .{ .goods_id = 213016, .weight = 100 },
+    .{ .goods_id = 213017, .weight = 100 },
+    .{ .goods_id = 213018, .weight = 100 },
+    .{ .goods_id = 213019, .weight = 100 },
+    .{ .goods_id = 213020, .weight = 100 },
+};
+
+const package_1016111 = [_]PackageEntry{
+    .{ .goods_id = 161, .weight = 100 },
+};
+
+const package_1016112 = [_]PackageEntry{
+    .{ .goods_id = 116, .weight = 100 },
+    .{ .goods_id = 103, .weight = 100 },
+};
+
+const package_1016101 = [_]PackageEntry{
+    .{ .goods_id = 125, .weight = 100 },
+    .{ .goods_id = 141, .weight = 100 },
+    .{ .goods_id = 119, .weight = 100 },
+    .{ .goods_id = 132, .weight = 100 },
+    .{ .goods_id = 135, .weight = 100 },
+    .{ .goods_id = 149, .weight = 100 },
+    .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
+};
+
+const package_1016102 = [_]PackageEntry{
+    .{ .goods_id = 113, .weight = 100 },
+    .{ .goods_id = 111, .weight = 100 },
+    .{ .goods_id = 127, .weight = 100 },
+    .{ .goods_id = 108, .weight = 100 },
+    .{ .goods_id = 126, .weight = 100 },
+    .{ .goods_id = 112, .weight = 100 },
+    .{ .goods_id = 120, .weight = 100 },
+    .{ .goods_id = 123, .weight = 100 },
+    .{ .goods_id = 150, .weight = 100 },
+    .{ .goods_id = 117, .weight = 100 },
+    .{ .goods_id = 107, .weight = 100 },
+    .{ .goods_id = 147, .weight = 100 },
+    .{ .goods_id = 118, .weight = 100 },
+    .{ .goods_id = 142, .weight = 100 },
+};
+
+const package_1016103 = [_]PackageEntry{
+    .{ .goods_id = 213003, .weight = 100 },
+    .{ .goods_id = 213004, .weight = 100 },
+    .{ .goods_id = 213005, .weight = 100 },
+    .{ .goods_id = 213006, .weight = 100 },
+    .{ .goods_id = 213007, .weight = 100 },
+    .{ .goods_id = 213008, .weight = 100 },
+    .{ .goods_id = 213009, .weight = 100 },
+    .{ .goods_id = 213010, .weight = 100 },
+    .{ .goods_id = 213011, .weight = 100 },
+    .{ .goods_id = 213012, .weight = 100 },
+    .{ .goods_id = 213013, .weight = 100 },
+    .{ .goods_id = 213014, .weight = 100 },
+    .{ .goods_id = 213015, .weight = 100 },
+    .{ .goods_id = 213016, .weight = 100 },
+    .{ .goods_id = 213017, .weight = 100 },
+    .{ .goods_id = 213018, .weight = 100 },
+    .{ .goods_id = 213019, .weight = 100 },
+    .{ .goods_id = 213020, .weight = 100 },
+};
+
+const package_2016111 = [_]PackageEntry{
+    .{ .goods_id = 214068, .weight = 100 },
+};
+
+const package_2016112 = [_]PackageEntry{
+    .{ .goods_id = 213014, .weight = 100 },
+    .{ .goods_id = 213003, .weight = 100 },
+};
+
+const package_2016101 = [_]PackageEntry{
+    .{ .goods_id = 214005, .weight = 100 },
+    .{ .goods_id = 214027, .weight = 100 },
+    .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214007, .weight = 100 },
+    .{ .goods_id = 214006, .weight = 100 },
+    .{ .goods_id = 214036, .weight = 100 },
+    .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
+};
+
+const package_2016102 = [_]PackageEntry{
+    .{ .goods_id = 213004, .weight = 100 },
+    .{ .goods_id = 213005, .weight = 100 },
+    .{ .goods_id = 213006, .weight = 100 },
+    .{ .goods_id = 213007, .weight = 100 },
+    .{ .goods_id = 213008, .weight = 100 },
+    .{ .goods_id = 213009, .weight = 100 },
+    .{ .goods_id = 213010, .weight = 100 },
+    .{ .goods_id = 213011, .weight = 100 },
+    .{ .goods_id = 213012, .weight = 100 },
+    .{ .goods_id = 213013, .weight = 100 },
+    .{ .goods_id = 213015, .weight = 100 },
+    .{ .goods_id = 213016, .weight = 100 },
+    .{ .goods_id = 213017, .weight = 100 },
+    .{ .goods_id = 213018, .weight = 100 },
+    .{ .goods_id = 213019, .weight = 100 },
+    .{ .goods_id = 213020, .weight = 100 },
+};
+
+const package_1114311 = [_]PackageEntry{
+    .{ .goods_id = 143, .weight = 100 },
+};
+
+const package_1114312 = [_]PackageEntry{
+    .{ .goods_id = 123, .weight = 100 },
+    .{ .goods_id = 113, .weight = 100 },
+};
+
+const package_1114301 = [_]PackageEntry{
+    .{ .goods_id = 125, .weight = 100 },
+    .{ .goods_id = 141, .weight = 100 },
+    .{ .goods_id = 119, .weight = 100 },
+    .{ .goods_id = 132, .weight = 100 },
+    .{ .goods_id = 135, .weight = 100 },
+    .{ .goods_id = 149, .weight = 100 },
+    .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
+};
+
+const package_1114302 = [_]PackageEntry{
+    .{ .goods_id = 111, .weight = 100 },
+    .{ .goods_id = 127, .weight = 100 },
+    .{ .goods_id = 103, .weight = 100 },
+    .{ .goods_id = 108, .weight = 100 },
+    .{ .goods_id = 126, .weight = 100 },
+    .{ .goods_id = 112, .weight = 100 },
+    .{ .goods_id = 120, .weight = 100 },
+    .{ .goods_id = 150, .weight = 100 },
+    .{ .goods_id = 117, .weight = 100 },
+    .{ .goods_id = 107, .weight = 100 },
+    .{ .goods_id = 147, .weight = 100 },
+    .{ .goods_id = 118, .weight = 100 },
+    .{ .goods_id = 142, .weight = 100 },
+    .{ .goods_id = 116, .weight = 100 },
+};
+
+const package_1114303 = [_]PackageEntry{
+    .{ .goods_id = 213003, .weight = 100 },
+    .{ .goods_id = 213004, .weight = 100 },
+    .{ .goods_id = 213005, .weight = 100 },
+    .{ .goods_id = 213006, .weight = 100 },
+    .{ .goods_id = 213007, .weight = 100 },
+    .{ .goods_id = 213008, .weight = 100 },
+    .{ .goods_id = 213009, .weight = 100 },
+    .{ .goods_id = 213010, .weight = 100 },
+    .{ .goods_id = 213011, .weight = 100 },
+    .{ .goods_id = 213012, .weight = 100 },
+    .{ .goods_id = 213013, .weight = 100 },
+    .{ .goods_id = 213014, .weight = 100 },
+    .{ .goods_id = 213015, .weight = 100 },
+    .{ .goods_id = 213016, .weight = 100 },
+    .{ .goods_id = 213017, .weight = 100 },
+    .{ .goods_id = 213018, .weight = 100 },
+    .{ .goods_id = 213019, .weight = 100 },
+    .{ .goods_id = 213020, .weight = 100 },
+};
+
+const package_2114311 = [_]PackageEntry{
+    .{ .goods_id = 214016, .weight = 100 },
+};
+
+const package_2114312 = [_]PackageEntry{
+    .{ .goods_id = 213007, .weight = 100 },
+    .{ .goods_id = 213009, .weight = 100 },
+};
+
+const package_2114301 = [_]PackageEntry{
+    .{ .goods_id = 214005, .weight = 100 },
+    .{ .goods_id = 214006, .weight = 100 },
+    .{ .goods_id = 214007, .weight = 100 },
+    .{ .goods_id = 214027, .weight = 100 },
+    .{ .goods_id = 214036, .weight = 100 },
+    .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
+};
+
+const package_2114302 = [_]PackageEntry{
+    .{ .goods_id = 213003, .weight = 100 },
+    .{ .goods_id = 213004, .weight = 100 },
+    .{ .goods_id = 213005, .weight = 100 },
+    .{ .goods_id = 213006, .weight = 100 },
+    .{ .goods_id = 213008, .weight = 100 },
+    .{ .goods_id = 213010, .weight = 100 },
+    .{ .goods_id = 213011, .weight = 100 },
+    .{ .goods_id = 213012, .weight = 100 },
+    .{ .goods_id = 213013, .weight = 100 },
+    .{ .goods_id = 213014, .weight = 100 },
+    .{ .goods_id = 213015, .weight = 100 },
+    .{ .goods_id = 213016, .weight = 100 },
+    .{ .goods_id = 213017, .weight = 100 },
+    .{ .goods_id = 213018, .weight = 100 },
+    .{ .goods_id = 213019, .weight = 100 },
+    .{ .goods_id = 213020, .weight = 100 },
+};
+
+const package_1012111 = [_]PackageEntry{
+    .{ .goods_id = 121, .weight = 100 },
+};
+
+const package_1012112 = [_]PackageEntry{
+    .{ .goods_id = 108, .weight = 100 },
+    .{ .goods_id = 112, .weight = 100 },
+};
+
+const package_1012101 = [_]PackageEntry{
+    .{ .goods_id = 125, .weight = 100 },
+    .{ .goods_id = 141, .weight = 100 },
+    .{ .goods_id = 119, .weight = 100 },
+    .{ .goods_id = 132, .weight = 100 },
+    .{ .goods_id = 135, .weight = 100 },
+    .{ .goods_id = 149, .weight = 100 },
+    .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
+};
+
+const package_1012102 = [_]PackageEntry{
+    .{ .goods_id = 113, .weight = 100 },
+    .{ .goods_id = 111, .weight = 100 },
+    .{ .goods_id = 127, .weight = 100 },
+    .{ .goods_id = 103, .weight = 100 },
+    .{ .goods_id = 126, .weight = 100 },
+    .{ .goods_id = 120, .weight = 100 },
+    .{ .goods_id = 123, .weight = 100 },
+    .{ .goods_id = 150, .weight = 100 },
+    .{ .goods_id = 117, .weight = 100 },
+    .{ .goods_id = 107, .weight = 100 },
+    .{ .goods_id = 147, .weight = 100 },
+    .{ .goods_id = 118, .weight = 100 },
+    .{ .goods_id = 142, .weight = 100 },
+    .{ .goods_id = 116, .weight = 100 },
+};
+
+const package_1012103 = [_]PackageEntry{
+    .{ .goods_id = 213003, .weight = 100 },
+    .{ .goods_id = 213004, .weight = 100 },
+    .{ .goods_id = 213005, .weight = 100 },
+    .{ .goods_id = 213006, .weight = 100 },
+    .{ .goods_id = 213007, .weight = 100 },
+    .{ .goods_id = 213008, .weight = 100 },
+    .{ .goods_id = 213009, .weight = 100 },
+    .{ .goods_id = 213010, .weight = 100 },
+    .{ .goods_id = 213011, .weight = 100 },
+    .{ .goods_id = 213012, .weight = 100 },
+    .{ .goods_id = 213013, .weight = 100 },
+    .{ .goods_id = 213014, .weight = 100 },
+    .{ .goods_id = 213015, .weight = 100 },
+    .{ .goods_id = 213016, .weight = 100 },
+    .{ .goods_id = 213017, .weight = 100 },
+    .{ .goods_id = 213018, .weight = 100 },
+    .{ .goods_id = 213019, .weight = 100 },
+    .{ .goods_id = 213020, .weight = 100 },
+};
+
+const package_2012111 = [_]PackageEntry{
+    .{ .goods_id = 214070, .weight = 100 },
+};
+
+const package_2012112 = [_]PackageEntry{
+    .{ .goods_id = 213004, .weight = 100 },
+    .{ .goods_id = 213015, .weight = 100 },
+};
+
+const package_2012101 = [_]PackageEntry{
+    .{ .goods_id = 214005, .weight = 100 },
+    .{ .goods_id = 214027, .weight = 100 },
+    .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214007, .weight = 100 },
+    .{ .goods_id = 214006, .weight = 100 },
+    .{ .goods_id = 214036, .weight = 100 },
+    .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
+};
+
+const package_2012102 = [_]PackageEntry{
+    .{ .goods_id = 213003, .weight = 100 },
+    .{ .goods_id = 213005, .weight = 100 },
+    .{ .goods_id = 213006, .weight = 100 },
+    .{ .goods_id = 213007, .weight = 100 },
+    .{ .goods_id = 213008, .weight = 100 },
+    .{ .goods_id = 213009, .weight = 100 },
+    .{ .goods_id = 213010, .weight = 100 },
+    .{ .goods_id = 213011, .weight = 100 },
+    .{ .goods_id = 213012, .weight = 100 },
+    .{ .goods_id = 213013, .weight = 100 },
+    .{ .goods_id = 213014, .weight = 100 },
+    .{ .goods_id = 213016, .weight = 100 },
+    .{ .goods_id = 213017, .weight = 100 },
+    .{ .goods_id = 213018, .weight = 100 },
+    .{ .goods_id = 213019, .weight = 100 },
+    .{ .goods_id = 213020, .weight = 100 },
+};
+
+const package_1111411 = [_]PackageEntry{
+    .{ .goods_id = 114, .weight = 100 },
+};
+
+const package_1111412 = [_]PackageEntry{
+    .{ .goods_id = 126, .weight = 100 },
+    .{ .goods_id = 113, .weight = 100 },
+};
+
+const package_1111401 = [_]PackageEntry{
+    .{ .goods_id = 125, .weight = 100 },
+    .{ .goods_id = 141, .weight = 100 },
+    .{ .goods_id = 119, .weight = 100 },
+    .{ .goods_id = 132, .weight = 100 },
+    .{ .goods_id = 135, .weight = 100 },
+    .{ .goods_id = 149, .weight = 100 },
+    .{ .goods_id = 156, .weight = 100 },
+    .{ .goods_id = 144, .weight = 100 },
+    .{ .goods_id = 155, .weight = 100 },
+    .{ .goods_id = 133, .weight = 100 },
+};
+
+const package_1111402 = [_]PackageEntry{
+    .{ .goods_id = 111, .weight = 100 },
+    .{ .goods_id = 127, .weight = 100 },
+    .{ .goods_id = 103, .weight = 100 },
+    .{ .goods_id = 108, .weight = 100 },
+    .{ .goods_id = 112, .weight = 100 },
+    .{ .goods_id = 120, .weight = 100 },
+    .{ .goods_id = 123, .weight = 100 },
+    .{ .goods_id = 150, .weight = 100 },
+    .{ .goods_id = 117, .weight = 100 },
+    .{ .goods_id = 107, .weight = 100 },
+    .{ .goods_id = 147, .weight = 100 },
+    .{ .goods_id = 118, .weight = 100 },
+    .{ .goods_id = 142, .weight = 100 },
+    .{ .goods_id = 116, .weight = 100 },
+};
+
+const package_1111403 = [_]PackageEntry{
+    .{ .goods_id = 213003, .weight = 100 },
+    .{ .goods_id = 213004, .weight = 100 },
+    .{ .goods_id = 213005, .weight = 100 },
+    .{ .goods_id = 213006, .weight = 100 },
+    .{ .goods_id = 213007, .weight = 100 },
+    .{ .goods_id = 213008, .weight = 100 },
+    .{ .goods_id = 213009, .weight = 100 },
+    .{ .goods_id = 213010, .weight = 100 },
+    .{ .goods_id = 213011, .weight = 100 },
+    .{ .goods_id = 213012, .weight = 100 },
+    .{ .goods_id = 213013, .weight = 100 },
+    .{ .goods_id = 213014, .weight = 100 },
+    .{ .goods_id = 213015, .weight = 100 },
+    .{ .goods_id = 213016, .weight = 100 },
+    .{ .goods_id = 213017, .weight = 100 },
+    .{ .goods_id = 213018, .weight = 100 },
+    .{ .goods_id = 213019, .weight = 100 },
+    .{ .goods_id = 213020, .weight = 100 },
+};
+
+const package_2111411 = [_]PackageEntry{
+    .{ .goods_id = 214029, .weight = 100 },
+};
+
+const package_2111412 = [_]PackageEntry{
+    .{ .goods_id = 213016, .weight = 100 },
+    .{ .goods_id = 213010, .weight = 100 },
+};
+
+const package_2111401 = [_]PackageEntry{
+    .{ .goods_id = 214005, .weight = 100 },
+    .{ .goods_id = 214027, .weight = 100 },
+    .{ .goods_id = 214028, .weight = 100 },
+    .{ .goods_id = 214007, .weight = 100 },
+    .{ .goods_id = 214006, .weight = 100 },
+    .{ .goods_id = 214036, .weight = 100 },
+    .{ .goods_id = 214037, .weight = 100 },
+    .{ .goods_id = 214026, .weight = 100 },
+    .{ .goods_id = 214038, .weight = 100 },
+    .{ .goods_id = 214015, .weight = 100 },
+};
+
+const package_2111402 = [_]PackageEntry{
+    .{ .goods_id = 213003, .weight = 100 },
+    .{ .goods_id = 213004, .weight = 100 },
+    .{ .goods_id = 213005, .weight = 100 },
+    .{ .goods_id = 213006, .weight = 100 },
+    .{ .goods_id = 213007, .weight = 100 },
+    .{ .goods_id = 213008, .weight = 100 },
+    .{ .goods_id = 213009, .weight = 100 },
+    .{ .goods_id = 213011, .weight = 100 },
+    .{ .goods_id = 213012, .weight = 100 },
+    .{ .goods_id = 213013, .weight = 100 },
+    .{ .goods_id = 213014, .weight = 100 },
+    .{ .goods_id = 213015, .weight = 100 },
     .{ .goods_id = 213017, .weight = 100 },
     .{ .goods_id = 213018, .weight = 100 },
     .{ .goods_id = 213019, .weight = 100 },
@@ -3294,11 +4068,40 @@ pub const banners = [_]Banner{
             .give_item = null,
         },
         .a_type_guarantee_pulls = 30,
-        .a_pool = &package_1001,
-        .a_up_pool = &package_1001,
-        .b_pool = &package_1003,
+        .a_pool = &package_5001,
+        .a_up_pool = &package_5001,
+        .b_pool = &package_5003,
         .b_up_pool = &.{},
-        .b_guarantee_pool = &package_1002,
+        .b_guarantee_pool = &package_5002,
+        .c_pool = &package_100,
+        .claim_reward_pulls = 0,
+        .claim_reward = null,
+        .first_ten_reward_multiplier = 1,
+    },
+    .{
+        .id = 1001,
+        .gacha_type = 10,
+        .storage_id = 6,
+        .storage = .{
+            .id = 6,
+            .ticket_id = 516,
+            .tickets_per_pull = 1,
+            .currency_id = 2,
+            .currency_per_ticket = 300,
+            .a_type_group = 101,
+            .a_up_probability = 0,
+            .a_up_guarantee_pulls = 0,
+            .b_probability = 800,
+            .b_up_probability = 0,
+            .b_guarantee_probability = 5000,
+            .give_item = null,
+        },
+        .a_type_guarantee_pulls = 160,
+        .a_pool = &package_100101,
+        .a_up_pool = &.{},
+        .b_pool = &package_100103,
+        .b_up_pool = &.{},
+        .b_guarantee_pool = &package_100102,
         .c_pool = &package_100,
         .claim_reward_pulls = 0,
         .claim_reward = null,
@@ -3418,6 +4221,35 @@ pub const banners = [_]Banner{
         .c_pool = &package_100,
         .claim_reward_pulls = 120,
         .claim_reward = .{ .resource_id = 119, .quantity = 1 },
+        .first_ten_reward_multiplier = 3,
+    },
+    .{
+        .id = 10121,
+        .gacha_type = 1,
+        .storage_id = 1,
+        .storage = .{
+            .id = 1,
+            .ticket_id = 502,
+            .tickets_per_pull = 1,
+            .currency_id = 2,
+            .currency_per_ticket = 300,
+            .a_type_group = 101,
+            .a_up_probability = 5000,
+            .a_up_guarantee_pulls = 160,
+            .b_probability = 800,
+            .b_up_probability = 2500,
+            .b_guarantee_probability = 2500,
+            .give_item = .{ .id = 602, .quantity = 30 },
+        },
+        .a_type_guarantee_pulls = 160,
+        .a_pool = &package_1012101,
+        .a_up_pool = &package_1012111,
+        .b_pool = &package_1012103,
+        .b_up_pool = &package_1012112,
+        .b_guarantee_pool = &package_1012102,
+        .c_pool = &package_100,
+        .claim_reward_pulls = 120,
+        .claim_reward = .{ .resource_id = 121, .quantity = 1 },
         .first_ten_reward_multiplier = 3,
     },
     .{
@@ -4001,6 +4833,35 @@ pub const banners = [_]Banner{
         .first_ten_reward_multiplier = 3,
     },
     .{
+        .id = 10161,
+        .gacha_type = 1,
+        .storage_id = 1,
+        .storage = .{
+            .id = 1,
+            .ticket_id = 502,
+            .tickets_per_pull = 1,
+            .currency_id = 2,
+            .currency_per_ticket = 300,
+            .a_type_group = 101,
+            .a_up_probability = 5000,
+            .a_up_guarantee_pulls = 160,
+            .b_probability = 800,
+            .b_up_probability = 2500,
+            .b_guarantee_probability = 2500,
+            .give_item = .{ .id = 602, .quantity = 30 },
+        },
+        .a_type_guarantee_pulls = 160,
+        .a_pool = &package_1016101,
+        .a_up_pool = &package_1016111,
+        .b_pool = &package_1016103,
+        .b_up_pool = &package_1016112,
+        .b_guarantee_pool = &package_1016102,
+        .c_pool = &package_100,
+        .claim_reward_pulls = 120,
+        .claim_reward = .{ .resource_id = 161, .quantity = 1 },
+        .first_ten_reward_multiplier = 3,
+    },
+    .{
         .id = 10162,
         .gacha_type = 8,
         .storage_id = 1,
@@ -4056,6 +4917,64 @@ pub const banners = [_]Banner{
         .c_pool = &package_100,
         .claim_reward_pulls = 120,
         .claim_reward = .{ .resource_id = 110, .quantity = 1 },
+        .first_ten_reward_multiplier = 3,
+    },
+    .{
+        .id = 11114,
+        .gacha_type = 1,
+        .storage_id = 1,
+        .storage = .{
+            .id = 1,
+            .ticket_id = 502,
+            .tickets_per_pull = 1,
+            .currency_id = 2,
+            .currency_per_ticket = 300,
+            .a_type_group = 101,
+            .a_up_probability = 5000,
+            .a_up_guarantee_pulls = 160,
+            .b_probability = 800,
+            .b_up_probability = 2500,
+            .b_guarantee_probability = 2500,
+            .give_item = .{ .id = 602, .quantity = 30 },
+        },
+        .a_type_guarantee_pulls = 160,
+        .a_pool = &package_1111401,
+        .a_up_pool = &package_1111411,
+        .b_pool = &package_1111403,
+        .b_up_pool = &package_1111412,
+        .b_guarantee_pool = &package_1111402,
+        .c_pool = &package_100,
+        .claim_reward_pulls = 120,
+        .claim_reward = .{ .resource_id = 114, .quantity = 1 },
+        .first_ten_reward_multiplier = 3,
+    },
+    .{
+        .id = 11115,
+        .gacha_type = 1,
+        .storage_id = 1,
+        .storage = .{
+            .id = 1,
+            .ticket_id = 502,
+            .tickets_per_pull = 1,
+            .currency_id = 2,
+            .currency_per_ticket = 300,
+            .a_type_group = 101,
+            .a_up_probability = 5000,
+            .a_up_guarantee_pulls = 160,
+            .b_probability = 800,
+            .b_up_probability = 2500,
+            .b_guarantee_probability = 2500,
+            .give_item = .{ .id = 602, .quantity = 30 },
+        },
+        .a_type_guarantee_pulls = 160,
+        .a_pool = &package_1111501,
+        .a_up_pool = &package_1111511,
+        .b_pool = &package_1111503,
+        .b_up_pool = &package_1111512,
+        .b_guarantee_pool = &package_1111502,
+        .c_pool = &package_100,
+        .claim_reward_pulls = 120,
+        .claim_reward = .{ .resource_id = 115, .quantity = 1 },
         .first_ten_reward_multiplier = 3,
     },
     .{
@@ -4172,6 +5091,35 @@ pub const banners = [_]Banner{
         .c_pool = &package_100,
         .claim_reward_pulls = 120,
         .claim_reward = .{ .resource_id = 141, .quantity = 1 },
+        .first_ten_reward_multiplier = 3,
+    },
+    .{
+        .id = 11143,
+        .gacha_type = 1,
+        .storage_id = 1,
+        .storage = .{
+            .id = 1,
+            .ticket_id = 502,
+            .tickets_per_pull = 1,
+            .currency_id = 2,
+            .currency_per_ticket = 300,
+            .a_type_group = 101,
+            .a_up_probability = 5000,
+            .a_up_guarantee_pulls = 160,
+            .b_probability = 800,
+            .b_up_probability = 2500,
+            .b_guarantee_probability = 2500,
+            .give_item = .{ .id = 602, .quantity = 30 },
+        },
+        .a_type_guarantee_pulls = 160,
+        .a_pool = &package_1114301,
+        .a_up_pool = &package_1114311,
+        .b_pool = &package_1114303,
+        .b_up_pool = &package_1114312,
+        .b_guarantee_pool = &package_1114302,
+        .c_pool = &package_100,
+        .claim_reward_pulls = 120,
+        .claim_reward = .{ .resource_id = 143, .quantity = 1 },
         .first_ten_reward_multiplier = 3,
     },
     .{
@@ -4343,6 +5291,35 @@ pub const banners = [_]Banner{
         .b_pool = &.{},
         .b_up_pool = &package_2011912,
         .b_guarantee_pool = &package_2011902,
+        .c_pool = &package_100,
+        .claim_reward_pulls = 0,
+        .claim_reward = null,
+        .first_ten_reward_multiplier = 1,
+    },
+    .{
+        .id = 20121,
+        .gacha_type = 3,
+        .storage_id = 3,
+        .storage = .{
+            .id = 3,
+            .ticket_id = 602,
+            .tickets_per_pull = 300,
+            .currency_id = 2,
+            .currency_per_ticket = 1,
+            .a_type_group = 102,
+            .a_up_probability = 7500,
+            .a_up_guarantee_pulls = 120,
+            .b_probability = 800,
+            .b_up_probability = 5000,
+            .b_guarantee_probability = 5000,
+            .give_item = null,
+        },
+        .a_type_guarantee_pulls = 120,
+        .a_pool = &package_2012101,
+        .a_up_pool = &package_2012111,
+        .b_pool = &.{},
+        .b_up_pool = &package_2012112,
+        .b_guarantee_pool = &package_2012102,
         .c_pool = &package_100,
         .claim_reward_pulls = 0,
         .claim_reward = null,
@@ -4929,6 +5906,64 @@ pub const banners = [_]Banner{
         .first_ten_reward_multiplier = 1,
     },
     .{
+        .id = 20161,
+        .gacha_type = 3,
+        .storage_id = 3,
+        .storage = .{
+            .id = 3,
+            .ticket_id = 602,
+            .tickets_per_pull = 300,
+            .currency_id = 2,
+            .currency_per_ticket = 1,
+            .a_type_group = 102,
+            .a_up_probability = 7500,
+            .a_up_guarantee_pulls = 120,
+            .b_probability = 800,
+            .b_up_probability = 5000,
+            .b_guarantee_probability = 5000,
+            .give_item = null,
+        },
+        .a_type_guarantee_pulls = 120,
+        .a_pool = &package_2016101,
+        .a_up_pool = &package_2016111,
+        .b_pool = &.{},
+        .b_up_pool = &package_2016112,
+        .b_guarantee_pool = &package_2016102,
+        .c_pool = &package_100,
+        .claim_reward_pulls = 0,
+        .claim_reward = null,
+        .first_ten_reward_multiplier = 1,
+    },
+    .{
+        .id = 20162,
+        .gacha_type = 9,
+        .storage_id = 3,
+        .storage = .{
+            .id = 3,
+            .ticket_id = 602,
+            .tickets_per_pull = 300,
+            .currency_id = 2,
+            .currency_per_ticket = 1,
+            .a_type_group = 102,
+            .a_up_probability = 7500,
+            .a_up_guarantee_pulls = 120,
+            .b_probability = 800,
+            .b_up_probability = 5000,
+            .b_guarantee_probability = 5000,
+            .give_item = null,
+        },
+        .a_type_guarantee_pulls = 120,
+        .a_pool = &package_2016201,
+        .a_up_pool = &package_2016211,
+        .b_pool = &.{},
+        .b_up_pool = &package_2016212,
+        .b_guarantee_pool = &package_2016202,
+        .c_pool = &package_100,
+        .claim_reward_pulls = 0,
+        .claim_reward = null,
+        .first_ten_reward_multiplier = 1,
+    },
+    .{
         .id = 21110,
         .gacha_type = 3,
         .storage_id = 3,
@@ -4952,6 +5987,64 @@ pub const banners = [_]Banner{
         .b_pool = &.{},
         .b_up_pool = &package_2111012,
         .b_guarantee_pool = &package_2111002,
+        .c_pool = &package_100,
+        .claim_reward_pulls = 0,
+        .claim_reward = null,
+        .first_ten_reward_multiplier = 1,
+    },
+    .{
+        .id = 21114,
+        .gacha_type = 3,
+        .storage_id = 3,
+        .storage = .{
+            .id = 3,
+            .ticket_id = 602,
+            .tickets_per_pull = 300,
+            .currency_id = 2,
+            .currency_per_ticket = 1,
+            .a_type_group = 102,
+            .a_up_probability = 7500,
+            .a_up_guarantee_pulls = 120,
+            .b_probability = 800,
+            .b_up_probability = 5000,
+            .b_guarantee_probability = 5000,
+            .give_item = null,
+        },
+        .a_type_guarantee_pulls = 120,
+        .a_pool = &package_2111401,
+        .a_up_pool = &package_2111411,
+        .b_pool = &.{},
+        .b_up_pool = &package_2111412,
+        .b_guarantee_pool = &package_2111402,
+        .c_pool = &package_100,
+        .claim_reward_pulls = 0,
+        .claim_reward = null,
+        .first_ten_reward_multiplier = 1,
+    },
+    .{
+        .id = 21115,
+        .gacha_type = 3,
+        .storage_id = 3,
+        .storage = .{
+            .id = 3,
+            .ticket_id = 602,
+            .tickets_per_pull = 300,
+            .currency_id = 2,
+            .currency_per_ticket = 1,
+            .a_type_group = 102,
+            .a_up_probability = 7500,
+            .a_up_guarantee_pulls = 120,
+            .b_probability = 800,
+            .b_up_probability = 5000,
+            .b_guarantee_probability = 5000,
+            .give_item = null,
+        },
+        .a_type_guarantee_pulls = 120,
+        .a_pool = &package_2111501,
+        .a_up_pool = &package_2111511,
+        .b_pool = &.{},
+        .b_up_pool = &package_2111512,
+        .b_guarantee_pool = &package_2111502,
         .c_pool = &package_100,
         .claim_reward_pulls = 0,
         .claim_reward = null,
@@ -5074,6 +6167,35 @@ pub const banners = [_]Banner{
         .first_ten_reward_multiplier = 1,
     },
     .{
+        .id = 21143,
+        .gacha_type = 3,
+        .storage_id = 3,
+        .storage = .{
+            .id = 3,
+            .ticket_id = 602,
+            .tickets_per_pull = 300,
+            .currency_id = 2,
+            .currency_per_ticket = 1,
+            .a_type_group = 102,
+            .a_up_probability = 7500,
+            .a_up_guarantee_pulls = 120,
+            .b_probability = 800,
+            .b_up_probability = 5000,
+            .b_guarantee_probability = 5000,
+            .give_item = null,
+        },
+        .a_type_guarantee_pulls = 120,
+        .a_pool = &package_2114301,
+        .a_up_pool = &package_2114311,
+        .b_pool = &.{},
+        .b_up_pool = &package_2114312,
+        .b_guarantee_pool = &package_2114302,
+        .c_pool = &package_100,
+        .claim_reward_pulls = 0,
+        .claim_reward = null,
+        .first_ten_reward_multiplier = 1,
+    },
+    .{
         .id = 21144,
         .gacha_type = 3,
         .storage_id = 3,
@@ -5137,10 +6259,12 @@ pub const banner_ids = [_]u32{
     1,
     2,
     5,
+    1001,
     10110,
     10114,
     10115,
     10119,
+    10121,
     10125,
     10130,
     10132,
@@ -5161,18 +6285,23 @@ pub const banner_ids = [_]u32{
     10158,
     10159,
     10160,
+    10161,
     10162,
     11110,
+    11114,
+    11115,
     11119,
     11133,
     11134,
     11141,
+    11143,
     11144,
     11155,
     20110,
     20114,
     20115,
     20119,
+    20121,
     20125,
     20130,
     20132,
@@ -5193,11 +6322,16 @@ pub const banner_ids = [_]u32{
     20158,
     20159,
     20160,
+    20161,
+    20162,
     21110,
+    21114,
+    21115,
     21119,
     21133,
     21134,
     21141,
+    21143,
     21144,
     21155,
 };
