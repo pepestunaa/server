@@ -224,6 +224,9 @@ pub const PacketId = enum(i16) {
     char_affinity_gift_send_req = 2328,
     char_affinity_gift_send_succeed_ack = 2329,
     char_affinity_gift_send_failed_ack = 2330,
+    char_advance_auto_req = 2331,
+    char_advance_auto_succeed_ack = 2332,
+    char_advance_auto_failed_ack = 2333,
     char_dating_landmark_select_req = 2401,
     char_dating_landmark_select_succeed_ack = 2402,
     char_dating_landmark_select_failed_ack = 2403,
@@ -287,6 +290,9 @@ pub const PacketId = enum(i16) {
     disc_all_limit_break_req = 3131,
     disc_all_limit_break_succeed_ack = 3132,
     disc_all_limit_break_failed_ack = 3133,
+    disc_promote_auto_req = 3134,
+    disc_promote_auto_succeed_ack = 3135,
+    disc_promote_auto_failed_ack = 3136,
     agent_apply_req = 3301,
     agent_apply_succeed_ack = 3302,
     agent_apply_failed_ack = 3303,
@@ -1901,6 +1907,18 @@ pub const message_names = [_]MessageName{
         .message_name = "Error",
     },
     .{
+        .id = .char_advance_auto_req,
+        .message_name = "CharAdvanceAutoReq",
+    },
+    .{
+        .id = .char_advance_auto_succeed_ack,
+        .message_name = "CharAdvanceAutoResp",
+    },
+    .{
+        .id = .char_advance_auto_failed_ack,
+        .message_name = "Error",
+    },
+    .{
         .id = .char_dating_landmark_select_req,
         .message_name = "CharDatingLandmarkSelectReq",
     },
@@ -2150,6 +2168,18 @@ pub const message_names = [_]MessageName{
     },
     .{
         .id = .disc_all_limit_break_failed_ack,
+        .message_name = "Error",
+    },
+    .{
+        .id = .disc_promote_auto_req,
+        .message_name = "DiscPromoteAutoReq",
+    },
+    .{
+        .id = .disc_promote_auto_succeed_ack,
+        .message_name = "DiscPromoteAutoResp",
+    },
+    .{
+        .id = .disc_promote_auto_failed_ack,
         .message_name = "Error",
     },
     .{
@@ -5374,6 +5404,13 @@ const request_responses = [_]RequestResponses{
         },
     },
     .{
+        .request = .char_advance_auto_req,
+        .responses = .{
+            .success = .char_advance_auto_succeed_ack,
+            .failure = .char_advance_auto_failed_ack,
+        },
+    },
+    .{
         .request = .char_dating_landmark_select_req,
         .responses = .{
             .success = .char_dating_landmark_select_succeed_ack,
@@ -5518,6 +5555,13 @@ const request_responses = [_]RequestResponses{
         .responses = .{
             .success = .disc_all_limit_break_succeed_ack,
             .failure = .disc_all_limit_break_failed_ack,
+        },
+    },
+    .{
+        .request = .disc_promote_auto_req,
+        .responses = .{
+            .success = .disc_promote_auto_succeed_ack,
+            .failure = .disc_promote_auto_failed_ack,
         },
     },
     .{

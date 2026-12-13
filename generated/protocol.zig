@@ -5405,6 +5405,136 @@ pub const BuildConvertSubmitResp = struct {
 
 // assets/protocol/pb/char_advance.proto
 
+// assets/protocol/pb/char_advance_auto.proto
+
+pub const CharAdvanceAutoReq = struct {
+    pub const message_name = "CharAdvanceAutoReq";
+    CharId: u32 = 0,
+    Items: std.ArrayList(ItemTpl) = .empty,
+    NextPackage: []const u8 = "",
+    pub const CharId_field_desc: FieldDesc = .{ .number = 1, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+    pub const Items_field_desc: FieldDesc = .{ .number = 2, .encoding = .normal, .is_packed = false, .is_implicit = false, .oneof = null };
+    pub const NextPackage_field_desc: FieldDesc = .{ .number = 2047, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+
+    pub fn encode(message: *const @This(), writer: *std.Io.Writer) proto.EncodeError!void {
+        if (message.CharId != 0) {
+            const value = message.CharId;
+            try proto.writeVarIntField(writer, 8, value);
+        }
+        for (message.Items.items) |value| {
+            try proto.writeVarInt(writer, 18);
+            try proto.writeVarInt(writer, @intCast(value.encodingLength()));
+            try value.encode(writer);
+        }
+        if (message.NextPackage.len != 0) {
+            const value = message.NextPackage;
+            try proto.writeBytesField(writer, 16378, value);
+        }
+    }
+
+    pub fn encodingLength(message: *const @This()) usize {
+        var total: usize = 0;
+        if (message.CharId != 0) {
+            const value = message.CharId;
+            total += 1 + proto.varIntLength(value);
+        }
+        for (message.Items.items) |value| {
+            const encoded_length = value.encodingLength();
+            total += 1 + proto.varIntLength(@intCast(encoded_length)) + encoded_length;
+        }
+        if (message.NextPackage.len != 0) {
+            const value = message.NextPackage;
+            total += 2 + proto.varIntLength(@intCast(value.len)) + value.len;
+        }
+
+        return total;
+    }
+    pub const Decoded = struct {
+        CharId: u32 = 0,
+        Items: proto.Iterator(ItemTpl.Decoded, 2, .normal) = .empty,
+        NextPackage: []const u8 = "",
+        pub const CharId_field_desc: FieldDesc = .{ .number = 1, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+        pub const Items_field_desc: FieldDesc = .{ .number = 2, .encoding = .normal, .is_packed = false, .is_implicit = false, .oneof = null };
+        pub const NextPackage_field_desc: FieldDesc = .{ .number = 2047, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+    };
+};
+
+pub const CharAdvanceAutoResp = struct {
+    pub const message_name = "CharAdvanceAutoResp";
+    Level: u32 = 0,
+    Exp: u32 = 0,
+    Advance: u32 = 0,
+    Change: ?ChangeInfo = null,
+    NextPackage: []const u8 = "",
+    pub const Level_field_desc: FieldDesc = .{ .number = 1, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+    pub const Exp_field_desc: FieldDesc = .{ .number = 2, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+    pub const Advance_field_desc: FieldDesc = .{ .number = 3, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+    pub const Change_field_desc: FieldDesc = .{ .number = 4, .encoding = .normal, .is_packed = false, .is_implicit = false, .oneof = null };
+    pub const NextPackage_field_desc: FieldDesc = .{ .number = 2047, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+
+    pub fn encode(message: *const @This(), writer: *std.Io.Writer) proto.EncodeError!void {
+        if (message.Level != 0) {
+            const value = message.Level;
+            try proto.writeVarIntField(writer, 8, value);
+        }
+        if (message.Exp != 0) {
+            const value = message.Exp;
+            try proto.writeVarIntField(writer, 16, value);
+        }
+        if (message.Advance != 0) {
+            const value = message.Advance;
+            try proto.writeVarIntField(writer, 24, value);
+        }
+        if (message.Change) |value| {
+            try proto.writeVarInt(writer, 34);
+            try proto.writeVarInt(writer, @intCast(value.encodingLength()));
+            try value.encode(writer);
+        }
+        if (message.NextPackage.len != 0) {
+            const value = message.NextPackage;
+            try proto.writeBytesField(writer, 16378, value);
+        }
+    }
+
+    pub fn encodingLength(message: *const @This()) usize {
+        var total: usize = 0;
+        if (message.Level != 0) {
+            const value = message.Level;
+            total += 1 + proto.varIntLength(value);
+        }
+        if (message.Exp != 0) {
+            const value = message.Exp;
+            total += 1 + proto.varIntLength(value);
+        }
+        if (message.Advance != 0) {
+            const value = message.Advance;
+            total += 1 + proto.varIntLength(value);
+        }
+        if (message.Change) |value| {
+            const encoded_length = value.encodingLength();
+            total += 1 + proto.varIntLength(@intCast(encoded_length)) + encoded_length;
+        }
+        if (message.NextPackage.len != 0) {
+            const value = message.NextPackage;
+            total += 2 + proto.varIntLength(@intCast(value.len)) + value.len;
+        }
+
+        return total;
+    }
+    pub const Decoded = struct {
+        Level: u32 = 0,
+        Exp: u32 = 0,
+        Advance: u32 = 0,
+        Change: ?ChangeInfo.Decoded = null,
+        NextPackage: []const u8 = "",
+        pub const Level_field_desc: FieldDesc = .{ .number = 1, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+        pub const Exp_field_desc: FieldDesc = .{ .number = 2, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+        pub const Advance_field_desc: FieldDesc = .{ .number = 3, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+        pub const Change_field_desc: FieldDesc = .{ .number = 4, .encoding = .normal, .is_packed = false, .is_implicit = false, .oneof = null };
+        pub const NextPackage_field_desc: FieldDesc = .{ .number = 2047, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+    };
+};
+
 // assets/protocol/pb/char_advance_reward_receive.proto
 
 pub const CharAdvanceRewardReceiveReq = struct {
@@ -8524,6 +8654,136 @@ pub const DiscPromoteResp = struct {
         NextPackage: []const u8 = "",
         pub const Phase_field_desc: FieldDesc = .{ .number = 1, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
         pub const Change_field_desc: FieldDesc = .{ .number = 2, .encoding = .normal, .is_packed = false, .is_implicit = false, .oneof = null };
+        pub const NextPackage_field_desc: FieldDesc = .{ .number = 2047, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+    };
+};
+
+// assets/protocol/pb/disc_promote_auto.proto
+
+pub const DiscPromoteAutoReq = struct {
+    pub const message_name = "DiscPromoteAutoReq";
+    DiscId: u32 = 0,
+    Items: std.ArrayList(ItemTpl) = .empty,
+    NextPackage: []const u8 = "",
+    pub const DiscId_field_desc: FieldDesc = .{ .number = 1, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+    pub const Items_field_desc: FieldDesc = .{ .number = 2, .encoding = .normal, .is_packed = false, .is_implicit = false, .oneof = null };
+    pub const NextPackage_field_desc: FieldDesc = .{ .number = 2047, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+
+    pub fn encode(message: *const @This(), writer: *std.Io.Writer) proto.EncodeError!void {
+        if (message.DiscId != 0) {
+            const value = message.DiscId;
+            try proto.writeVarIntField(writer, 8, value);
+        }
+        for (message.Items.items) |value| {
+            try proto.writeVarInt(writer, 18);
+            try proto.writeVarInt(writer, @intCast(value.encodingLength()));
+            try value.encode(writer);
+        }
+        if (message.NextPackage.len != 0) {
+            const value = message.NextPackage;
+            try proto.writeBytesField(writer, 16378, value);
+        }
+    }
+
+    pub fn encodingLength(message: *const @This()) usize {
+        var total: usize = 0;
+        if (message.DiscId != 0) {
+            const value = message.DiscId;
+            total += 1 + proto.varIntLength(value);
+        }
+        for (message.Items.items) |value| {
+            const encoded_length = value.encodingLength();
+            total += 1 + proto.varIntLength(@intCast(encoded_length)) + encoded_length;
+        }
+        if (message.NextPackage.len != 0) {
+            const value = message.NextPackage;
+            total += 2 + proto.varIntLength(@intCast(value.len)) + value.len;
+        }
+
+        return total;
+    }
+    pub const Decoded = struct {
+        DiscId: u32 = 0,
+        Items: proto.Iterator(ItemTpl.Decoded, 2, .normal) = .empty,
+        NextPackage: []const u8 = "",
+        pub const DiscId_field_desc: FieldDesc = .{ .number = 1, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+        pub const Items_field_desc: FieldDesc = .{ .number = 2, .encoding = .normal, .is_packed = false, .is_implicit = false, .oneof = null };
+        pub const NextPackage_field_desc: FieldDesc = .{ .number = 2047, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+    };
+};
+
+pub const DiscPromoteAutoResp = struct {
+    pub const message_name = "DiscPromoteAutoResp";
+    Phase: u32 = 0,
+    Level: u32 = 0,
+    Exp: u32 = 0,
+    Change: ?ChangeInfo = null,
+    NextPackage: []const u8 = "",
+    pub const Phase_field_desc: FieldDesc = .{ .number = 1, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+    pub const Level_field_desc: FieldDesc = .{ .number = 2, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+    pub const Exp_field_desc: FieldDesc = .{ .number = 3, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+    pub const Change_field_desc: FieldDesc = .{ .number = 4, .encoding = .normal, .is_packed = false, .is_implicit = false, .oneof = null };
+    pub const NextPackage_field_desc: FieldDesc = .{ .number = 2047, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+
+    pub fn encode(message: *const @This(), writer: *std.Io.Writer) proto.EncodeError!void {
+        if (message.Phase != 0) {
+            const value = message.Phase;
+            try proto.writeVarIntField(writer, 8, value);
+        }
+        if (message.Level != 0) {
+            const value = message.Level;
+            try proto.writeVarIntField(writer, 16, value);
+        }
+        if (message.Exp != 0) {
+            const value = message.Exp;
+            try proto.writeVarIntField(writer, 24, value);
+        }
+        if (message.Change) |value| {
+            try proto.writeVarInt(writer, 34);
+            try proto.writeVarInt(writer, @intCast(value.encodingLength()));
+            try value.encode(writer);
+        }
+        if (message.NextPackage.len != 0) {
+            const value = message.NextPackage;
+            try proto.writeBytesField(writer, 16378, value);
+        }
+    }
+
+    pub fn encodingLength(message: *const @This()) usize {
+        var total: usize = 0;
+        if (message.Phase != 0) {
+            const value = message.Phase;
+            total += 1 + proto.varIntLength(value);
+        }
+        if (message.Level != 0) {
+            const value = message.Level;
+            total += 1 + proto.varIntLength(value);
+        }
+        if (message.Exp != 0) {
+            const value = message.Exp;
+            total += 1 + proto.varIntLength(value);
+        }
+        if (message.Change) |value| {
+            const encoded_length = value.encodingLength();
+            total += 1 + proto.varIntLength(@intCast(encoded_length)) + encoded_length;
+        }
+        if (message.NextPackage.len != 0) {
+            const value = message.NextPackage;
+            total += 2 + proto.varIntLength(@intCast(value.len)) + value.len;
+        }
+
+        return total;
+    }
+    pub const Decoded = struct {
+        Phase: u32 = 0,
+        Level: u32 = 0,
+        Exp: u32 = 0,
+        Change: ?ChangeInfo.Decoded = null,
+        NextPackage: []const u8 = "",
+        pub const Phase_field_desc: FieldDesc = .{ .number = 1, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+        pub const Level_field_desc: FieldDesc = .{ .number = 2, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+        pub const Exp_field_desc: FieldDesc = .{ .number = 3, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
+        pub const Change_field_desc: FieldDesc = .{ .number = 4, .encoding = .normal, .is_packed = false, .is_implicit = false, .oneof = null };
         pub const NextPackage_field_desc: FieldDesc = .{ .number = 2047, .encoding = .normal, .is_packed = false, .is_implicit = true, .oneof = null };
     };
 };
