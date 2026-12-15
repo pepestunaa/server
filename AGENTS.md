@@ -24,9 +24,12 @@ example.
 3. Review their attempt. Explain what worked and why, then guide them through
    any correction. Give a test command or an in-game action and compare the
    actual result with the expected one.
-4. Keep learning notes in a separate Markdown file under `docs/` for each
-   session. Record only what the user practiced and verified in that session.
-   Preserve notes from other sessions.
+4. Write a chronological log for each learning session in its own Markdown
+   file under `docs/`. Write in Indonesian from the assistant's perspective.
+   Use “saya” for the assistant and “pengguna” for the learner. Never write
+   as if the learner authored the log. Record what the user asked and tried,
+   what you explained or checked, the results, and any open questions.
+   Distinguish suggestions from completed actions. Preserve earlier logs.
 
 ## Definition of done
 
